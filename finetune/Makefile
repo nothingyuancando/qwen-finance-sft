@@ -1,0 +1,22 @@
+.PHONY: setup doctor download data infer smoke train serve lint finance-data
+setup:
+	uv sync --frozen
+doctor:
+	uv run python scripts/doctor.py
+download:
+	uv run hf download mlx-community/Qwen3-4B-4bit --local-dir models/Qwen3-4B-4bit
+finance-data:
+	uv run python scripts/download_finance_data.py
+data:
+	uv run python scripts/prepare_smoke_data.py
+infer:
+	uv run python scripts/infer.py
+smoke: data
+	uv run mlx_lm.lora --config configs/smoke.yaml
+train:
+	@test -s data/processed/finance/train.jsonl -a -s data/processed/finance/valid.jsonl -a -s data/processed/finance/test.jsonl || (echo "Prepare finance train/valid/test.jsonl first; see ../README.md"; exit 1)
+	uv run mlx_lm.lora --config configs/sft.yaml
+serve:
+	uv run mlx_lm.server --model models/Qwen3-4B-4bit --host 127.0.0.1 --port 8080 --chat-template-args '{"enable_thinking":false}'
+lint:
+	uv run ruff check scripts

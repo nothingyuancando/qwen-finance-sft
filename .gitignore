@@ -1,0 +1,22 @@
+# Local assets and experiment artifacts
+/models/
+/datasets/raw/
+/datasets/processed/
+/finetune/outputs/
+# Existing workbench keeps its own Git history
+/agent-service-toolkit/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pem
+*.key
