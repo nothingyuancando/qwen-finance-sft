@@ -167,14 +167,17 @@ def main():
     parser.add_argument("--contract-snapshot", type=Path,
                         default=ROOT / "datasets/contracts/quantpilot-query-rewrite-v2.json")
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--version", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--version", choices=["v1", "v2", "v3"], default="v1")
     parser.add_argument("--tokenizer", type=Path, default=ROOT / "models/Qwen3-4B-4bit")
     parser.add_argument("--max-tokens", type=int, default=3072)
     args = parser.parse_args()
     args.output = args.output or ROOT / f"datasets/processed/quantpilot-parser-{args.version}"
     if args.output.exists():
         raise SystemExit("Output exists; choose a new version, never overwrite an experiment")
-    if args.version == "v2":
+    if args.version == "v3":
+        from quantpilot_business_v3 import seeds as seeds_v3
+        rows = seeds_v3()
+    elif args.version == "v2":
         from quantpilot_business_v2 import seeds as seeds_v2
         rows = seeds_v2()
     else:
@@ -188,7 +191,7 @@ def main():
         ).stdout)
         contract_sha = sha((args.quantpilot / RELATIVE_SOURCE).read_text())
     else:
-        if args.version != "v2":
+        if args.version not in {"v2", "v3"}:
             parser.error("v1 requires --quantpilot or an explicitly implemented v1 snapshot")
         snapshot = json.loads(args.contract_snapshot.read_text())
         contract_sha = snapshot["source_sha256"]
@@ -256,7 +259,7 @@ def main():
                               "Runtime prompt includes shared examples; this is not zero-shot evaluation",
                               "Runtime example labels conflict with its screener rule; generated screening labels follow the explicit rule",
                               "Not yet scored by the deployed model or human-reviewed"]}
-    if args.version == "v2":
+    if args.version in {"v2", "v3"}:
         report["split_policy"] = "Template families disjoint; counterfactual variants grouped. Holdout is separately authored, not a template expansion."
         report["limitations"] = [
             "Synthetic data; no real users or tool execution",
@@ -267,6 +270,8 @@ def main():
             "Contract source is versioned by hash; comparisons must use the same runtime prompt",
             "No live authenticated HTTP test or real symbol-resolver certification",
         ]
+        if args.version == "v3":
+            report["limitations"].append("Old 24-question holdout is regression only; new holdout excludes those queries")
     (args.output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

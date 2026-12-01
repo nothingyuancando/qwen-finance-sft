@@ -19,6 +19,8 @@
 
 见[实验报告](docs/quantpilot-v2-short64-report.md)、[机器可读指标](experiments/quantpilot-v2-short64/metrics.json)和[成功与失败样例](experiments/quantpilot-v2-short64/examples.json)。
 
+后续已增加[兼容性诊断、v3数据与本地解析链路验证](docs/quantpilot-v3-preparation.md)：严格分数不变，标点及别名诊断为16/24；v3训练1712条，旧24题转回归，新编24题留出。当前adapter经真实MLX服务进入QuantPilot解析函数，6题均被应用，但仍有语义错误；这不是完整产品或端到端成功率。v3模型尚未正式训练。
+
 ## 环境
 
 - Apple M4 Pro，24GB统一内存；Python 3.12，uv，MLX/Metal。
