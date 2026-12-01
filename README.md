@@ -1,128 +1,134 @@
-# Qwen Finance SFT
+# Qwen 研究需求解析微调
 
-基于 **Qwen3-4B + MLX + LoRA** 的中文金融领域指令微调实验，面向 Apple Silicon。首版计划覆盖金融情绪分类、给定实体对的关系分类和新闻摘要。
+面向 [QuantPilot](https://github.com/nothingyuancando/QuantPilot) 的中文研究需求解析实验。在 Apple Silicon 上使用 **MLX、4-bit Qwen3-8B 与 LoRA**，完成业务数据构建、短程训练、adapter 推理及同底座对比评测。
 
-项目重点是数据处理、参数高效微调、独立评测和实验对照。当前已完成环境验证及原始数据下载，**尚未完成金融数据转换、正式金融训练及效果评测**。
+模型将中文需求转为 `emit_query_rewrite_semantics` 工具调用，抽取标的原文、时间范围、研究方向、输出意图和股票池范围。证券代码解析、行情取数和交付验收由业务平台完成。
 
-## 当前进度
+## 实验结果
 
-| 内容 | 状态 |
-|---|---|
-| Apple Silicon / Metal 训练环境 | 已验证 |
-| Qwen3-4B 4-bit 加载 | 已验证 |
-| 2 步 LoRA 冒烟训练、adapter 保存及推理 | 已通过，仅验证链路 |
-| BBT-FinCUGE 原始数据下载与校验 | 已完成，提供固定版本脚本 |
-| 金融数据清洗、标签映射与指令转换 | 待完成 |
-| 正式 SFT、基线与消融实验 | 待完成 |
+2026-12-01，Qwen3-8B 4-bit 底座与同底座 LoRA 的结果如下。生成参数固定为 temperature=0、关闭 thinking、max_tokens=1000。
 
-历史设备为 Apple M4 Pro / 24GB、Python 3.12，详见[环境记录](docs/environment-validation.md)。冒烟数据不能用于声明泛化提升。
+| 数据划分 | 题数 | 底座严格匹配 | 微调后严格匹配 | 差值 |
+|---|---:|---:|---:|---:|
+| 合成验证集 | 320 | 139/320，43.44% | 283/320，88.44% | +45.00 个百分点 |
+| 单独编写的合成留出题 | 24 | 6/24，25.00% | 15/24，62.50% | +37.50 个百分点 |
 
-## 仓库结构
+短程训练为64次微批、梯度累积4，即16次优化器更新，batch1时约使用训练集5%的样本量，并非64个epoch。可训练参数约485万，占模型约0.059%。
 
-```text
-qwen-finance-sft/
-├── README.md
-├── datasets/
-│   ├── README.md              # 数据来源、数量和划分
-│   ├── raw/                   # 原始文件，本地生成
-│   └── processed/             # 指令数据，本地生成
-├── docs/
-│   └── environment-validation.md
-└── finetune/
-    ├── configs/
-    │   ├── smoke.yaml         # 两步环境验证
-    │   └── sft.yaml           # 金融 SFT 起始配置
-    ├── scripts/               # 下载、环境检查、冒烟数据和推理
-    ├── Makefile
-    ├── pyproject.toml
-    ├── uv.lock
-    ├── data -> ../datasets
-    └── models -> ../models
-```
+这些结果来自合成需求解析任务，不代表真实用户、完整Agent执行或金融分析能力。24题仍与训练共享工具Schema和部分标的；报告后已用于错误分析，后续调参应将其作为开发回归集。未验证8B优于4B；不同版本数据与提示不能直接横向归因。
 
-模型位于根目录 `models/`，训练产物位于 `finetune/outputs/`，均不上传。原有 `agent-service-toolkit/` 工作台保留在本机，未纳入本微调仓库。
+见[实验报告](docs/quantpilot-v2-short64-report.md)、[机器可读指标](experiments/quantpilot-v2-short64/metrics.json)和[成功与失败样例](experiments/quantpilot-v2-short64/examples.json)。
 
-## 快速开始
+## 环境
 
-需要 Apple Silicon Mac、Python 3.12 和 [uv](https://docs.astral.sh/uv/)。此训练路线使用 Metal。
+- Apple M4 Pro，24GB统一内存；Python 3.12，uv，MLX/Metal。
+- 底座：[mlx-community/Qwen3-8B-4bit](https://huggingface.co/mlx-community/Qwen3-8B-4bit)，精确revision保存在[模型来源](experiments/quantpilot-v2-short64/model-source.json)。
+- 用 `uv sync --frozen` 安装锁定依赖，版本以 `finetune/uv.lock` 为准。
+- 最长样本4微批容量检查：MLX峰值约7.38GB；完整验证集adapter推理峰值约6.16GB。前者不是64微批训练全程峰值，也不是系统总内存。
+
+## 数据
+
+v2包含训练1280、验证320、开发测试320、单独编写留出题24条。训练数据按表达族划分，独立组合标的、时间和输出要求，包含股票池与具体标的对照。数据为规则合成，不使用用户凭据或真实请求。
+
+`messages + tools` 使用实际QuantPilot合同。生成器检查JSON Schema、原文证据、标的原文、重复问题和token长度。8B tokenizer测得2394–2546 tokens，训练上限3072。
+
+仓库内提供[固定合同快照](datasets/contracts/quantpilot-query-rewrite-v2.json)，可以不安装QuantPilot或Node.js重建原实验数据；快照源代码SHA与四个划分SHA见[数据清单](experiments/quantpilot-v2-short64/data-manifest.json)。完整数据不提交Git，由脚本生成。
+
+## 复现实验
+
+以下命令均在 `finetune/` 执行。需要Apple Silicon Mac，下载模型约数GB；训练与评测不调用付费模型API。输出目录应为空，重跑使用新名称，避免混淆实验。
 
 ```bash
 git clone https://github.com/nothingyuancando/qwen-finance-sft.git
 cd qwen-finance-sft/finetune
-make setup
-make doctor
-make download
-make infer
-make smoke
+uv sync --frozen
 ```
 
-`make download` 下载 `mlx-community/Qwen3-4B-4bit` 模型，不下载训练集。`make smoke` 使用少量合成工具调用数据检查链路，不是金融训练。
-
-加载冒烟 adapter 验证推理：
+下载与原实验相同的底座版本：
 
 ```bash
-uv run python scripts/infer.py --adapter outputs/adapters/smoke \
-  --output outputs/inference-adapter-smoke.json
+uv run python - <<'PYMODEL'
+import json
+from huggingface_hub import snapshot_download
+from pathlib import Path
+source = json.loads(Path('../experiments/quantpilot-v2-short64/model-source.json').read_text())
+snapshot_download(source['repository'], revision=source['revision'], local_dir='models/Qwen3-8B-4bit')
+PYMODEL
 ```
 
-## 下载金融数据
-
-来源：[BBT-FinCUGE-Applications](https://github.com/supersymmetry-technologies/BBT-FinCUGE-Applications)。固定版本：`3b686ca79e2184b36498ba15fd1e9609d9eda3cb`。数据原文件不上传本仓库。
-
-在项目根目录运行，仅依赖 Python 标准库：
+使用固定业务快照生成v2数据：
 
 ```bash
-python3 finetune/scripts/download_finance_data.py
+uv run python scripts/prepare_quantpilot_business.py \
+  --version v2 --tokenizer models/Qwen3-8B-4bit
 ```
 
-下载 27 个 JSON 及上游 README，约 64 MiB。脚本校验 Git blob SHA，并在 `datasets/raw/bbt-fincuge/manifest.json` 记录 SHA-256、下载地址和实际条数。重复执行会校验已有文件。
-
-| 首版任务 | 训练记录 | 有标签验证记录 | 无标签问题记录 |
-|---|---:|---:|---:|
-| FinFE：情绪分类 | 16,157 | 2,020 | 2,020 |
-| FinRE：给定实体对的关系分类 | 13,486 | 1,489 | 3,727 |
-| FinNA：新闻摘要 | 28,800 | 3,600 | 3,600 |
-
-以上为清洗前条数。FinRE 不是自由三元组抽取；FinNA 原始结构为 `[摘要, 原文]`。无标签问题不能直接计算本地测试指标。完整任务和划分说明见 [datasets/README.md](datasets/README.md)。上游固定版本无 LICENSE 文件，不据此推断商业使用或再分发权限。
-
-## 正式微调
-
-`finetune/configs/sft.yaml` 起始配置：4-bit 底座、LoRA rank 16、8 层、2048 tokens、batch 1、梯度累积 4、学习率 `1e-4`、300 步。2048 tokens 正式训练峰值尚未验证，参数需按数据和验证结果调整。
-
-正式训练前，需自行完成金融数据转换并保存到：
-
-```text
-datasets/processed/finance/train.jsonl
-datasets/processed/finance/valid.jsonl
-datasets/processed/finance/test.jsonl
-```
-
-每行使用 `messages` 格式，例如（仅说明格式，不是真实标注）：
-
-```json
-{"messages":[{"role":"user","content":"判断以下文本情绪，只输出积极、中性或消极：公司本季度盈利持续增长。"},{"role":"assistant","content":"积极"}]}
-```
-
-文本任务无需 `tools`。配置启用 `mask_prompt: true`，多轮轨迹需根据最后一条 assistant 的监督方式拆分样本。
-
-准备好数据后，在 `finetune/` 执行：
+先跑底座验证集：
 
 ```bash
-make train
+uv run python scripts/evaluate_research.py \
+  --model models/Qwen3-8B-4bit \
+  --data data/processed/quantpilot-parser-v2/valid.jsonl \
+  --max-tokens 1000 --output outputs/evals/v2-8b-base-01
 ```
 
-## 评测计划
+复现64微批训练，从原始底座开始，不续训旧adapter：
 
-保留上游划分并检查跨集重复。可从训练数据划分调参验证集，将有标签的官方 `eval_list` 留作最终本地评测，并记录该约定。
+```bash
+mkdir -p outputs/logs
+set -o pipefail
+uv run mlx_lm.lora --config configs/quantpilot-parser-v2-8b.yaml \
+  --iters 64 --val-batches 8 --steps-per-eval 32 --save-every 32 \
+  --adapter-path outputs/adapters/qwen3-8b-quantpilot-v2-short64 \
+  2>&1 | tee outputs/logs/quantpilot-v2-8b-short64.log
+```
 
-- 对照：原模型、few-shot、单任务 SFT、多任务 SFT，固定提示词及生成参数。
-- 指标：情绪 Accuracy / Macro-F1、关系分类 F1、摘要 ROUGE-L 与事实核查。
-- 资源：训练峰值内存及推理延迟；保留通用中文任务检查能力变化。
-- 结果：完成独立评测后再记录提升幅度，当前无正式效果分数。
+配置文件本身是192次迭代预算；上面的CLI覆盖为本报告的64次。完整实际参数保存在[训练配置](experiments/quantpilot-v2-short64/training-config.json)。
 
-## 参考
+比较底座与adapter，分别在子进程运行，避免两个模型同时驻留：
 
-- [Qwen3](https://github.com/QwenLM/Qwen3)
-- [MLX LM / LoRA](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md)
-- [量化底座](https://huggingface.co/mlx-community/Qwen3-4B-4bit)
-- [BBT-FinCUGE / CFLEB](https://github.com/supersymmetry-technologies/BBT-FinCUGE-Applications)
+```bash
+uv run python scripts/evaluate_research.py \
+  --model models/Qwen3-8B-4bit \
+  --data data/processed/quantpilot-parser-v2/valid.jsonl \
+  --compare-adapter outputs/adapters/qwen3-8b-quantpilot-v2-short64 \
+  --max-tokens 1000 --output outputs/evals/v2-8b-valid-compare-01
+```
+
+冻结方案后可将 `--data` 改为 `data/processed/quantpilot-parser-v2/holdout.jsonl`，并换一个输出目录。验证集compare共640次生成，留出题compare共48次生成。`--limit-per-source 2`只能检查链路，不能作为完整分数。
+
+每轮输出 `summary.json`、逐题 `predictions.jsonl`；对比模式另写 `comparison.json`。评分要求恰好一次指定工具调用及完整Schema，除confidence外逐字段严格匹配。标点、证据边界与标的名称变体也可能判错，需结合逐题记录解释。
+
+## 验证
+
+```bash
+uv run pytest tests -q
+uv run ruff check scripts tests
+```
+
+可选的真实合同源码检查需要本机QuantPilot和其Node依赖：
+
+```bash
+node scripts/check_quantpilot_parser_contract.cjs /path/to/QuantPilot \
+  data/processed/quantpilot-parser-v2/holdout.jsonl outputs/evals/contract-check-01.json
+```
+
+该检查执行源码提取的生产适配器与fixture provider事件，不是线上HTTP、证券解析服务或真实模型端到端测试。
+
+## 目录与发布范围
+
+| 路径 | 内容 |
+|---|---|
+| `finetune/scripts/` | 数据构建、下载、推理、评分与容量检查 |
+| `finetune/configs/` | 4B/8B与历史实验配置 |
+| `finetune/tests/` | 数据与评分逻辑测试 |
+| `datasets/contracts/` | 可公开、固定版本的业务合同快照 |
+| `experiments/` | 小体积指标、配置、数据哈希与案例 |
+| `docs/` | 实验报告、环境与历史试验说明 |
+| `workbench/` | 早期金融任务展示界面，独立于需求解析评测 |
+
+模型权重、adapter、完整生成数据、原始语料、完整运行输出与凭据均不提交。`finetune/data`和`finetune/models`是指向根目录共享资源的相对软链接。
+
+此前的ToolACE/ConvFinQA试验与金融数据准备保留为历史实验，见[数据说明](datasets/README.md)、[首轮研究SFT](docs/research-sft.md)和[退化恢复记录](docs/recovery-v2.md)。旧文档中的当时进度不代表本轮状态。原模型与各公开数据遵循各自许可和访问条件。
+
+ModelPort与QuantPilot的实际网关联调、真实工具执行及业务成功率验收仍是后续工作。本仓库当前展示的是可复现的微调与组件评测流程。

@@ -1,0 +1,122 @@
+{
+  "validation_base": {
+    "test_sha256": "5e99e3963d3d2ddbbeee77ecb44ac44fcd0b1ac960233e093b0b2698e03de62a",
+    "selected_sha256": "77d26a2183fa8fc62ed94d0ab57b7cff834cd974e29bcba11be5722403c763c2",
+    "model": "models/Qwen3-8B-4bit",
+    "adapter": null,
+    "adapter_sha256": null,
+    "settings": {
+      "temperature": 0,
+      "enable_thinking": false,
+      "max_tokens": 1000,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "smoke_subset": false,
+    "metrics": {
+      "quantpilot_parser_synthetic": {
+        "n": 320,
+        "errors": 0,
+        "correct": 0.434375,
+        "focus_correct": 0.853125,
+        "format_valid": 0.965625,
+        "output_correct": 0.965625,
+        "targets_correct": 0.875,
+        "time_correct": 0.55,
+        "universe_correct": 0.965625
+      }
+    },
+    "peak_memory_gb": 5.585014012,
+    "scope": "Template-synthetic QuantPilot parser development evaluation; strict field matching except confidence. Not independent generalization, calibrated confidence, or QuantPilot E2E. Tool calls are not executed. Latency includes prefill, excludes loading; first request is cold."
+  },
+  "validation_adapter": {
+    "test_sha256": "5e99e3963d3d2ddbbeee77ecb44ac44fcd0b1ac960233e093b0b2698e03de62a",
+    "selected_sha256": "77d26a2183fa8fc62ed94d0ab57b7cff834cd974e29bcba11be5722403c763c2",
+    "model": "models/Qwen3-8B-4bit",
+    "adapter": "outputs/adapters/qwen3-8b-quantpilot-v2-short64",
+    "adapter_sha256": "b2722d029fcd14e8bfb9986008edb6abd51209e94b8639e201d412f5cda4df50",
+    "settings": {
+      "temperature": 0,
+      "enable_thinking": false,
+      "max_tokens": 1000,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "smoke_subset": false,
+    "metrics": {
+      "quantpilot_parser_synthetic": {
+        "n": 320,
+        "errors": 0,
+        "correct": 0.884375,
+        "focus_correct": 0.959375,
+        "format_valid": 1.0,
+        "output_correct": 1.0,
+        "targets_correct": 0.9875,
+        "time_correct": 0.93125,
+        "universe_correct": 1.0
+      }
+    },
+    "peak_memory_gb": 6.161147972,
+    "scope": "Template-synthetic QuantPilot parser development evaluation; strict field matching except confidence. Not independent generalization, calibrated confidence, or QuantPilot E2E. Tool calls are not executed. Latency includes prefill, excludes loading; first request is cold."
+  },
+  "holdout_base": {
+    "test_sha256": "cd62f4cf0d621d1605b7b31ed0303970e0e790b36d166795bbce8e8ddd83db8c",
+    "selected_sha256": "cba5134c05d86de4303b201fba6c8703e884fd02552779d7dd7a483c1a5eb2ee",
+    "model": "models/Qwen3-8B-4bit",
+    "adapter": null,
+    "adapter_sha256": null,
+    "settings": {
+      "temperature": 0,
+      "enable_thinking": false,
+      "max_tokens": 1000,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "smoke_subset": false,
+    "metrics": {
+      "quantpilot_parser_synthetic": {
+        "n": 24,
+        "errors": 0,
+        "correct": 0.25,
+        "focus_correct": 0.7916666666666666,
+        "format_valid": 0.9166666666666666,
+        "output_correct": 0.875,
+        "targets_correct": 0.6666666666666666,
+        "time_correct": 0.4166666666666667,
+        "universe_correct": 0.875
+      }
+    },
+    "peak_memory_gb": 5.585013948,
+    "scope": "Template-synthetic QuantPilot parser development evaluation; strict field matching except confidence. Not independent generalization, calibrated confidence, or QuantPilot E2E. Tool calls are not executed. Latency includes prefill, excludes loading; first request is cold."
+  },
+  "holdout_adapter": {
+    "test_sha256": "cd62f4cf0d621d1605b7b31ed0303970e0e790b36d166795bbce8e8ddd83db8c",
+    "selected_sha256": "cba5134c05d86de4303b201fba6c8703e884fd02552779d7dd7a483c1a5eb2ee",
+    "model": "models/Qwen3-8B-4bit",
+    "adapter": "outputs/adapters/qwen3-8b-quantpilot-v2-short64",
+    "adapter_sha256": "b2722d029fcd14e8bfb9986008edb6abd51209e94b8639e201d412f5cda4df50",
+    "settings": {
+      "temperature": 0,
+      "enable_thinking": false,
+      "max_tokens": 1000,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "smoke_subset": false,
+    "metrics": {
+      "quantpilot_parser_synthetic": {
+        "n": 24,
+        "errors": 0,
+        "correct": 0.625,
+        "focus_correct": 0.875,
+        "format_valid": 1.0,
+        "output_correct": 0.9166666666666666,
+        "targets_correct": 0.875,
+        "time_correct": 0.875,
+        "universe_correct": 0.9583333333333334
+      }
+    },
+    "peak_memory_gb": 6.161147972,
+    "scope": "Template-synthetic QuantPilot parser development evaluation; strict field matching except confidence. Not independent generalization, calibrated confidence, or QuantPilot E2E. Tool calls are not executed. Latency includes prefill, excludes loading; first request is cold."
+  }
+}

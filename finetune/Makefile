@@ -20,3 +20,10 @@ serve:
 	uv run mlx_lm.server --model models/Qwen3-4B-4bit --host 127.0.0.1 --port 8080 --chat-template-args '{"enable_thinking":false}'
 lint:
 	uv run ruff check scripts
+
+.PHONY: prepare-research train-research
+prepare-research:
+	uv run python scripts/prepare_research_data.py
+train-research:
+	@test -s data/processed/research-v1/train.jsonl -a -s data/processed/research-v1/valid.jsonl -a -s data/processed/research-v1/test.jsonl || (echo "Run make prepare-research first"; exit 1)
+	uv run mlx_lm.lora --config configs/research.yaml

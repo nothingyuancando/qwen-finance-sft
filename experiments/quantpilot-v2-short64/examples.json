@@ -1,0 +1,253 @@
+[
+  {
+    "query": "沪深300成分股里挑近10个交易日成交额最高的五家，横着比一比。",
+    "expected": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "emit_query_rewrite_semantics",
+            "arguments": {
+              "targetCandidates": [],
+              "timeRange": {
+                "label": "近10个交易日",
+                "value": 10,
+                "unit": "trading_day",
+                "evidence": "近10个交易日",
+                "startDate": null,
+                "endDate": null,
+                "asOf": null
+              },
+              "analysisFocusId": "comparison",
+              "outputIntent": "dashboard",
+              "answerOnlyEvidence": null,
+              "broadUniverse": true,
+              "broadUniverseEvidence": "沪深300成分股",
+              "confidence": 0.9
+            }
+          }
+        }
+      ]
+    },
+    "response": "<tool_call>\n{\"name\": \"emit_query_rewrite_semantics\", \"arguments\": {\"targetCandidates\": [\"沪深300\"], \"timeRange\": null, \"analysisFocusId\": \"comparison\", \"outputIntent\": \"dashboard\", \"answerOnlyEvidence\": null, \"broadUniverse\": true, \"broadUniverseEvidence\": \"沪深300成分股\", \"confidence\": 0.9}}\n</tool_call>",
+    "scores": {
+      "format_valid": true,
+      "targets_correct": false,
+      "time_correct": false,
+      "focus_correct": true,
+      "output_correct": true,
+      "universe_correct": true,
+      "correct": false
+    }
+  },
+  {
+    "query": "招商银行的盈利能力怎样？不做可视化。",
+    "expected": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "emit_query_rewrite_semantics",
+            "arguments": {
+              "targetCandidates": [
+                "招商银行"
+              ],
+              "timeRange": null,
+              "analysisFocusId": "fundamental",
+              "outputIntent": "answer",
+              "answerOnlyEvidence": "不做可视化",
+              "broadUniverse": false,
+              "broadUniverseEvidence": null,
+              "confidence": 0.9
+            }
+          }
+        }
+      ]
+    },
+    "response": "<tool_call>\n{\"name\": \"emit_query_rewrite_semantics\", \"arguments\": {\"targetCandidates\": [\"招商银行\"], \"timeRange\": null, \"analysisFocusId\": \"fundamental\", \"outputIntent\": \"answer\", \"answerOnlyEvidence\": \"不做可视化。\", \"broadUniverse\": false, \"broadUniverseEvidence\": null, \"confidence\": 0.9}}\n</tool_call>",
+    "scores": {
+      "format_valid": true,
+      "targets_correct": true,
+      "time_correct": true,
+      "focus_correct": true,
+      "output_correct": false,
+      "universe_correct": true,
+      "correct": false
+    }
+  },
+  {
+    "query": "回测510300的均线交叉策略，区间限定2024-03-01到2024-09-30。",
+    "expected": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "emit_query_rewrite_semantics",
+            "arguments": {
+              "targetCandidates": [
+                "510300"
+              ],
+              "timeRange": {
+                "label": "2024-03-01到2024-09-30",
+                "value": null,
+                "unit": "date_range",
+                "evidence": "2024-03-01到2024-09-30",
+                "startDate": "2024-03-01",
+                "endDate": "2024-09-30",
+                "asOf": null
+              },
+              "analysisFocusId": "backtest",
+              "outputIntent": "dashboard",
+              "answerOnlyEvidence": null,
+              "broadUniverse": false,
+              "broadUniverseEvidence": null,
+              "confidence": 0.9
+            }
+          }
+        }
+      ]
+    },
+    "response": "<tool_call>\n{\"name\": \"emit_query_rewrite_semantics\", \"arguments\": {\"targetCandidates\": [\"510300\"], \"timeRange\": {\"label\": \"2024-03-01到2024-09-30\", \"value\": null, \"unit\": \"date_range\", \"evidence\": \"区间限定2024-03-01到2024-09-30\", \"startDate\": null, \"endDate\": \"2024-09-30\", \"asOf\": null}, \"analysisFocusId\": \"backtest\", \"outputIntent\": \"dashboard\", \"answerOnlyEvidence\": null, \"broadUniverse\": false, \"broadUniverseEvidence\": null, \"confidence\": 0.9}}\n</tool_call>",
+    "scores": {
+      "format_valid": true,
+      "targets_correct": true,
+      "time_correct": false,
+      "focus_correct": true,
+      "output_correct": true,
+      "universe_correct": true,
+      "correct": false
+    }
+  },
+  {
+    "query": "600036和601166放一张图里，比较近45个交易日的趋势。",
+    "expected": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "emit_query_rewrite_semantics",
+            "arguments": {
+              "targetCandidates": [
+                "600036",
+                "601166"
+              ],
+              "timeRange": {
+                "label": "近45个交易日",
+                "value": 45,
+                "unit": "trading_day",
+                "evidence": "近45个交易日",
+                "startDate": null,
+                "endDate": null,
+                "asOf": null
+              },
+              "analysisFocusId": "comparison",
+              "outputIntent": "dashboard",
+              "answerOnlyEvidence": null,
+              "broadUniverse": false,
+              "broadUniverseEvidence": null,
+              "confidence": 0.9
+            }
+          }
+        }
+      ]
+    },
+    "response": "<tool_call>\n{\"name\": \"emit_query_rewrite_semantics\", \"arguments\": {\"targetCandidates\": [\"600036\", \"601166\"], \"timeRange\": {\"label\": \"近45个交易日\", \"value\": 45, \"unit\": \"trading_day\", \"evidence\": \"近45个交易日\", \"startDate\": null, \"endDate\": null, \"asOf\": null}, \"analysisFocusId\": \"comparison\", \"outputIntent\": \"dashboard\", \"answerOnlyEvidence\": null, \"broadUniverse\": false, \"broadUniverseEvidence\": null, \"confidence\": 0.9}}\n</tool_call>",
+    "scores": {
+      "format_valid": true,
+      "targets_correct": true,
+      "time_correct": true,
+      "focus_correct": true,
+      "output_correct": true,
+      "universe_correct": true,
+      "correct": true
+    }
+  },
+  {
+    "query": "顺丰控股最近三个报告期营收有没有变化？不用生成看板。",
+    "expected": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "emit_query_rewrite_semantics",
+            "arguments": {
+              "targetCandidates": [
+                "顺丰控股"
+              ],
+              "timeRange": {
+                "label": "最近三个报告期",
+                "value": 3,
+                "unit": "reporting_period",
+                "evidence": "最近三个报告期",
+                "startDate": null,
+                "endDate": null,
+                "asOf": null
+              },
+              "analysisFocusId": "fundamental",
+              "outputIntent": "answer",
+              "answerOnlyEvidence": "不用生成看板",
+              "broadUniverse": false,
+              "broadUniverseEvidence": null,
+              "confidence": 0.9
+            }
+          }
+        }
+      ]
+    },
+    "response": "<tool_call>\n{\"name\": \"emit_query_rewrite_semantics\", \"arguments\": {\"targetCandidates\": [\"顺丰控股\"], \"timeRange\": {\"label\": \"最近三个报告期\", \"value\": 3, \"unit\": \"reporting_period\", \"evidence\": \"最近三个报告期\", \"startDate\": null, \"endDate\": null, \"asOf\": null}, \"analysisFocusId\": \"fundamental\", \"outputIntent\": \"answer\", \"answerOnlyEvidence\": \"不用生成看板\", \"broadUniverse\": false, \"broadUniverseEvidence\": null, \"confidence\": 0.9}}\n</tool_call>",
+    "scores": {
+      "format_valid": true,
+      "targets_correct": true,
+      "time_correct": true,
+      "focus_correct": true,
+      "output_correct": true,
+      "universe_correct": true,
+      "correct": true
+    }
+  },
+  {
+    "query": "创业板里找成交额前五的股票作比较。",
+    "expected": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "emit_query_rewrite_semantics",
+            "arguments": {
+              "targetCandidates": [],
+              "timeRange": null,
+              "analysisFocusId": "comparison",
+              "outputIntent": "dashboard",
+              "answerOnlyEvidence": null,
+              "broadUniverse": true,
+              "broadUniverseEvidence": "创业板",
+              "confidence": 0.9
+            }
+          }
+        }
+      ]
+    },
+    "response": "<tool_call>\n{\"name\": \"emit_query_rewrite_semantics\", \"arguments\": {\"targetCandidates\": [], \"timeRange\": null, \"analysisFocusId\": \"comparison\", \"outputIntent\": \"dashboard\", \"answerOnlyEvidence\": null, \"broadUniverse\": true, \"broadUniverseEvidence\": \"创业板\", \"confidence\": 0.9}}\n</tool_call>",
+    "scores": {
+      "format_valid": true,
+      "targets_correct": true,
+      "time_correct": true,
+      "focus_correct": true,
+      "output_correct": true,
+      "universe_correct": true,
+      "correct": true
+    }
+  }
+]
