@@ -118,7 +118,7 @@ def main():
         validation = json.loads((directory / "validation.json").read_text())
         if (not validation["passed"] or not validation["build"]["passed"]
                 or not all(validation["checks"].values())
-                or (summary.get("version") == "execution-v2" and not validation.get("rendered"))):
+                or ("rendered" in validation and not validation["rendered"])):
             rejected.append({"episode": episode["id"], "reason": "verification_failed"})
             continue
         if not (directory / "boundaries.jsonl").exists():
@@ -146,6 +146,8 @@ def main():
                 "读取当前源码和真实 SHA，为限定范围的编辑提供证据。" if call["name"] == "query_text_file"
                 else "仅替换指定标题，保留声明身份、源码结构与冻结财务内容。"
                 if call["name"] == "semantic_edit" and call["arguments"].get("kind") == "typescript_symbol"
+                else "按真实读取的行区间原位修改，保留其他规则，不追加多余覆盖。"
+                if call["name"] == "semantic_edit" and call["arguments"].get("kind") == "line_range"
                 else "按用户要求限定媒体查询范围，保留窄屏、原样式和其他选择器。"
                 if call["name"] == "semantic_edit"
                 else "提交实际产物作为候选，仍需独立验收。")
@@ -200,7 +202,7 @@ def main():
               "kinds": {s: dict(Counter(r["_meta"]["kind"] for r in v)) for s, v in rows.items()},
               "rejected": rejected, "exact_duplicates_removed": duplicates,
               "limitations": ["Tiny executed seed, not production user distribution",
-                              "No independently trained execution model yet",
+                              "No efficacy claim for this dataset until trained and evaluated",
                               "Fixture financial data and local commit callback, not full Mission acceptance",
                               "Same tool families across splits; different fixture instances, not broad OOD generalization",
                               "No truncation; inspect lengths and memory before training",
