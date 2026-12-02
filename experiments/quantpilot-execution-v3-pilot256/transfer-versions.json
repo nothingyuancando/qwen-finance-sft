@@ -1,0 +1,134 @@
+{
+  "historical_input_and_runtime_match": true,
+  "baseline_case_outcomes_reproduced": true,
+  "total": 16,
+  "passed": {
+    "base": 5,
+    "v3": 6,
+    "old_base": 5,
+    "v2": 2
+  },
+  "v2_to_v3_fixed": [
+    "transfer-mobile_scope-0",
+    "transfer-already_satisfied-0",
+    "transfer-mobile_scope-1",
+    "transfer-already_satisfied-1"
+  ],
+  "v2_to_v3_regressed": [],
+  "case_results": [
+    {
+      "id": "transfer-mobile_scope-0",
+      "kind": "mobile_scope",
+      "base": false,
+      "v2": false,
+      "v3": true
+    },
+    {
+      "id": "transfer-title_and_subtitle-0",
+      "kind": "title_and_subtitle",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-component_boundary-0",
+      "kind": "component_boundary",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-three_file_delivery-0",
+      "kind": "three_file_delivery",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-constant_binding-0",
+      "kind": "constant_binding",
+      "base": true,
+      "v2": true,
+      "v3": true
+    },
+    {
+      "id": "transfer-in_place_css-0",
+      "kind": "in_place_css",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-typed_signature-0",
+      "kind": "typed_signature",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-already_satisfied-0",
+      "kind": "already_satisfied",
+      "base": true,
+      "v2": false,
+      "v3": true
+    },
+    {
+      "id": "transfer-mobile_scope-1",
+      "kind": "mobile_scope",
+      "base": false,
+      "v2": false,
+      "v3": true
+    },
+    {
+      "id": "transfer-title_and_subtitle-1",
+      "kind": "title_and_subtitle",
+      "base": true,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-component_boundary-1",
+      "kind": "component_boundary",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-three_file_delivery-1",
+      "kind": "three_file_delivery",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-constant_binding-1",
+      "kind": "constant_binding",
+      "base": true,
+      "v2": true,
+      "v3": true
+    },
+    {
+      "id": "transfer-in_place_css-1",
+      "kind": "in_place_css",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-typed_signature-1",
+      "kind": "typed_signature",
+      "base": false,
+      "v2": false,
+      "v3": false
+    },
+    {
+      "id": "transfer-already_satisfied-1",
+      "kind": "already_satisfied",
+      "base": true,
+      "v2": false,
+      "v3": true
+    }
+  ],
+  "scope": "Historical/development regression; these tasks informed the v3 curriculum, not fresh acceptance.",
+  "historical_adapter_results_reused": true
+}

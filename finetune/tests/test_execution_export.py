@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from export_execution_sft import verify_recovery_evidence, verify_target
+from export_execution_sft import verify_observable_action, verify_recovery_evidence, verify_target
 
 
 def fixture():
@@ -57,3 +57,16 @@ def test_schema_recovery_requires_observed_error_not_just_bad_argument():
          'Validation failed for tool "semantic_edit":\n'
          '  - kind: must be equal to one of the allowed values'}]}})
     verify_recovery_evidence("schema_repair", trace)
+
+
+def test_reference_only_function_name_is_not_valid_first_read_supervision():
+    row = {"messages": [{"role": "user", "content": "更新页面标题"},
+                        {"role": "assistant", "tool_calls": [{"function": {
+                            "name": "query_text_file", "arguments": {"anchors": ["HiddenReport17"]}}}]}]}
+    with pytest.raises(ValueError, match="Unobserved query anchor"):
+        verify_observable_action(row)
+    row["messages"][-1]["tool_calls"][0]["function"]["arguments"]["anchors"] = ["export", "const"]
+    verify_observable_action(row)
+    row["messages"].insert(1, {"role": "tool", "content": "export default function HiddenReport17() {}"})
+    row["messages"][-1]["tool_calls"][0]["function"]["arguments"]["anchors"] = ["HiddenReport17"]
+    verify_observable_action(row)

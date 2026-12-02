@@ -1,0 +1,522 @@
+{
+  "mode": "adapter",
+  "version": "transfer-v1",
+  "scope": "16 new synthetic tasks; unseen structures, operations and compositions. Real production tools and Next build; bounded contracts, not live finance or product Mission acceptance.",
+  "n": 16,
+  "passed": 6,
+  "failureRate": 0.625,
+  "results": [
+    {
+      "id": "transfer-mobile_scope-0",
+      "kind": "mobile_scope",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 11.485531625,
+        "total_seconds": 15.700298208
+      },
+      "usage": {
+        "inputTokens": 4728,
+        "outputTokens": 210,
+        "totalTokens": 4938,
+        "cachedInputTokens": 2817,
+        "cacheMissInputTokens": 1911
+      }
+    },
+    {
+      "id": "transfer-title_and_subtitle-0",
+      "kind": "title_and_subtitle",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": false,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": false,
+        "terminal_executed": false,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 16,
+      "timing": {
+        "engine_seconds": 32.18695525,
+        "total_seconds": 32.187734459
+      },
+      "usage": {
+        "inputTokens": 39469,
+        "outputTokens": 1016,
+        "totalTokens": 40485,
+        "cachedInputTokens": 37009,
+        "cacheMissInputTokens": 2460
+      }
+    },
+    {
+      "id": "transfer-component_boundary-0",
+      "kind": "component_boundary",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": false,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": false,
+        "terminal_executed": false,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 16,
+      "timing": {
+        "engine_seconds": 29.440127417000003,
+        "total_seconds": 29.440457249999998
+      },
+      "usage": {
+        "inputTokens": 39579,
+        "outputTokens": 921,
+        "totalTokens": 40500,
+        "cachedInputTokens": 37307,
+        "cacheMissInputTokens": 2272
+      }
+    },
+    {
+      "id": "transfer-three_file_delivery-0",
+      "kind": "three_file_delivery",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": false,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 7,
+      "timing": {
+        "engine_seconds": 16.293234041999998,
+        "total_seconds": 16.293716417000002
+      },
+      "usage": {
+        "inputTokens": 13618,
+        "outputTokens": 515,
+        "totalTokens": 14133,
+        "cachedInputTokens": 12154,
+        "cacheMissInputTokens": 1464
+      }
+    },
+    {
+      "id": "transfer-constant_binding-0",
+      "kind": "constant_binding",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 6.855823541999999,
+        "total_seconds": 11.030267749999998
+      },
+      "usage": {
+        "inputTokens": 4903,
+        "outputTokens": 196,
+        "totalTokens": 5099,
+        "cachedInputTokens": 4085,
+        "cacheMissInputTokens": 818
+      }
+    },
+    {
+      "id": "transfer-in_place_css-0",
+      "kind": "in_place_css",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": false,
+        "unrequested_files_preserved": true,
+        "engine_completed": false,
+        "terminal_executed": false,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 16,
+      "timing": {
+        "engine_seconds": 37.155809375,
+        "total_seconds": 37.15669583299999
+      },
+      "usage": {
+        "inputTokens": 47215,
+        "outputTokens": 1125,
+        "totalTokens": 48340,
+        "cachedInputTokens": 44008,
+        "cacheMissInputTokens": 3207
+      }
+    },
+    {
+      "id": "transfer-typed_signature-0",
+      "kind": "typed_signature",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": false,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": false,
+        "terminal_executed": false,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 16,
+      "timing": {
+        "engine_seconds": 41.122087750000006,
+        "total_seconds": 41.123111542
+      },
+      "usage": {
+        "inputTokens": 41555,
+        "outputTokens": 1313,
+        "totalTokens": 42868,
+        "cachedInputTokens": 38805,
+        "cacheMissInputTokens": 2750
+      }
+    },
+    {
+      "id": "transfer-already_satisfied-0",
+      "kind": "already_satisfied",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 5,
+      "timing": {
+        "engine_seconds": 8.562493709000002,
+        "total_seconds": 12.576357500000013
+      },
+      "usage": {
+        "inputTokens": 8657,
+        "outputTokens": 177,
+        "totalTokens": 8834,
+        "cachedInputTokens": 6890,
+        "cacheMissInputTokens": 1767
+      }
+    },
+    {
+      "id": "transfer-mobile_scope-1",
+      "kind": "mobile_scope",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 6.877719749999989,
+        "total_seconds": 10.780735416999988
+      },
+      "usage": {
+        "inputTokens": 4749,
+        "outputTokens": 213,
+        "totalTokens": 4962,
+        "cachedInputTokens": 4006,
+        "cacheMissInputTokens": 743
+      }
+    },
+    {
+      "id": "transfer-title_and_subtitle-1",
+      "kind": "title_and_subtitle",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": false,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": false,
+        "terminal_executed": false,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 16,
+      "timing": {
+        "engine_seconds": 34.001690417000006,
+        "total_seconds": 34.002083333000016
+      },
+      "usage": {
+        "inputTokens": 39488,
+        "outputTokens": 1088,
+        "totalTokens": 40576,
+        "cachedInputTokens": 37030,
+        "cacheMissInputTokens": 2458
+      }
+    },
+    {
+      "id": "transfer-component_boundary-1",
+      "kind": "component_boundary",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": false,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": false,
+        "terminal_executed": false,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 16,
+      "timing": {
+        "engine_seconds": 18.904318417000002,
+        "total_seconds": 18.90466950000002
+      },
+      "usage": {
+        "inputTokens": 36959,
+        "outputTokens": 556,
+        "totalTokens": 37515,
+        "cachedInputTokens": 35157,
+        "cacheMissInputTokens": 1802
+      }
+    },
+    {
+      "id": "transfer-three_file_delivery-1",
+      "kind": "three_file_delivery",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": false,
+        "css_contract": false,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 8,
+      "timing": {
+        "engine_seconds": 15.62690175000002,
+        "total_seconds": 15.627252416000003
+      },
+      "usage": {
+        "inputTokens": 16744,
+        "outputTokens": 472,
+        "totalTokens": 17216,
+        "cachedInputTokens": 15066,
+        "cacheMissInputTokens": 1678
+      }
+    },
+    {
+      "id": "transfer-constant_binding-1",
+      "kind": "constant_binding",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 6.643250291999953,
+        "total_seconds": 10.554063332999998
+      },
+      "usage": {
+        "inputTokens": 4842,
+        "outputTokens": 192,
+        "totalTokens": 5034,
+        "cachedInputTokens": 4059,
+        "cacheMissInputTokens": 783
+      }
+    },
+    {
+      "id": "transfer-in_place_css-1",
+      "kind": "in_place_css",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": false,
+        "unrequested_files_preserved": true,
+        "engine_completed": false,
+        "terminal_executed": false,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 16,
+      "timing": {
+        "engine_seconds": 57.811878417,
+        "total_seconds": 57.81218458399997
+      },
+      "usage": {
+        "inputTokens": 42767,
+        "outputTokens": 2059,
+        "totalTokens": 44826,
+        "cachedInputTokens": 39920,
+        "cacheMissInputTokens": 2847
+      }
+    },
+    {
+      "id": "transfer-typed_signature-1",
+      "kind": "typed_signature",
+      "split": "holdout",
+      "passed": false,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": false,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": false,
+        "terminal_executed": false,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": false,
+      "rendered": false,
+      "turns": 16,
+      "timing": {
+        "engine_seconds": 31.226436708000023,
+        "total_seconds": 31.22693508299999
+      },
+      "usage": {
+        "inputTokens": 39670,
+        "outputTokens": 974,
+        "totalTokens": 40644,
+        "cachedInputTokens": 37309,
+        "cacheMissInputTokens": 2361
+      }
+    },
+    {
+      "id": "transfer-already_satisfied-1",
+      "kind": "already_satisfied",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 4,
+      "timing": {
+        "engine_seconds": 7.244529042000009,
+        "total_seconds": 11.204218541999987
+      },
+      "usage": {
+        "inputTokens": 6526,
+        "outputTokens": 144,
+        "totalTokens": 6670,
+        "cachedInputTokens": 4941,
+        "cacheMissInputTokens": 1585
+      }
+    }
+  ]
+}

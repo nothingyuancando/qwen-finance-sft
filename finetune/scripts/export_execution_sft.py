@@ -8,6 +8,21 @@ from pathlib import Path
 import jsonschema
 
 
+def verify_observable_action(row):
+    """A reference-only identifier must not become a target before it is observed."""
+    evidence = "\n".join(m.get("content", "") for m in row["messages"][:-1]
+                         if m["role"] in {"user", "tool"})
+    function = row["messages"][-1]["tool_calls"][0]["function"]
+    args = function["arguments"]
+    generic = {"export", "const", "function", ".", "body", "import", "return", "h1", "<h1"}
+    if function["name"] == "query_text_file":
+        for anchor in args.get("anchors", []):
+            if anchor not in generic and anchor not in evidence:
+                raise ValueError(f"Unobserved query anchor: {anchor}")
+    if function["name"] == "semantic_edit" and args.get("symbol") and args["symbol"] not in evidence:
+        raise ValueError(f"Unobserved edit symbol: {args['symbol']}")
+
+
 def verify_target(row, trace):
     """Tie a label to its complete request and successful real tool invocation."""
     target = row["messages"][-1]["tool_calls"][0]
@@ -101,6 +116,8 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--tokenizer", default="models/Qwen3-8B-4bit")
     p.add_argument("--max-tokens", type=int, default=8192)
+    p.add_argument("--historical-unobserved-ok", action="store_true",
+                   help="Historical reproduction only; preserve known defective discovery targets")
     args = p.parse_args()
     if args.output.exists():
         raise SystemExit("Output exists; preserve the experiment")
@@ -130,6 +147,8 @@ def main():
             target = row["messages"][-1]
             assert target["role"] == "assistant" and len(target["tool_calls"]) == 1
             call = target["tool_calls"][0]["function"]
+            if not args.historical_unobserved_ok:
+                verify_observable_action(row)
             schemas = {t["function"]["name"]: t["function"]["parameters"] for t in row["tools"]}
             jsonschema.validate(call["arguments"], schemas[call["name"]])
             count = len(tokenizer.apply_chat_template(row["messages"], tools=row["tools"], return_dict=False))
@@ -201,6 +220,7 @@ def main():
               "rows": {s: len(v) for s, v in rows.items()}, "tokens_min": min(lengths), "tokens_max": max(lengths),
               "kinds": {s: dict(Counter(r["_meta"]["kind"] for r in v)) for s, v in rows.items()},
               "rejected": rejected, "exact_duplicates_removed": duplicates,
+              "observation_grounding_enforced": not args.historical_unobserved_ok,
               "limitations": ["Tiny executed seed, not production user distribution",
                               "No efficacy claim for this dataset until trained and evaluated",
                               "Fixture financial data and local commit callback, not full Mission acceptance",

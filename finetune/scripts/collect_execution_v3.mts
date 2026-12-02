@@ -60,7 +60,8 @@ for(const task of allTasks){
    const next=task.referencePlan.find((e:any)=>!observations.some(x=>x.name==='semantic_edit'&&x.result.ok&&x.input.path===e.path&&x.input.replacement===e.replacement));
    const file=missingRead??next?.path;
    const read=file?observations.filter(x=>x.name==='query_text_file'&&x.input.path===file&&x.result.ok).at(-1):null;
-   if(missingRead||(next&&!read))action={name:'query_text_file',arguments:{path:file,anchors:[task.readAnchors?.[file]??(file.endsWith('.css')?'.':next?.symbol??'export')]}};
+   // Discovery cannot use a reference-plan symbol that the model has not observed.
+   if(missingRead||(next&&!read))action={name:'query_text_file',arguments:{path:file,anchors:file.endsWith('.css')?['.']:['export','const']}};
    else if(next){
     action={name:'semantic_edit',arguments:{...next,beforeSha256:read.result.data.sha256}};
     if(task.fault==='declaration_identity'&&!faultInjected&&next.kind==='typescript_symbol'){faultInjected=true;captured.injectedFault=true;action.arguments.replacement=action.arguments.replacement.replace(/export\s+(default\s+)?async\s+/, 'async ');}

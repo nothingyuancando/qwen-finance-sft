@@ -44,6 +44,8 @@ env -u VIRTUAL_ENV uv run python scripts/prepare_execution_release.py \
 
 该命令依次执行：原30条专家轨迹 → 新96条训练轨迹 → 成功动作过滤及去重 → 合并408/18 → 真实tokenizer和mask检查 → 内容指纹校验。每个任务均实际调用生产工具并做产物/Next构建检查，因此会花时间。它不开始训练，也不读取新验收参考动作。
 
+后续审计发现原实验存在部分不可观察的首读锚点。历史重建工具显式使用`--historical-unobserved-ok`还原原记录，不应把历史数据当作新训练建议；新导出默认拦截该问题，见[v3修正](execution-v3-evaluation.md)。
+
 原始轨迹为人工编写策略执行的合成业务任务，不是线上用户日志或教师模型采样。财务数字为fixture。参考策略先通过工具读取真实SHA，失败动作只作后续恢复的上下文。
 
 `reproduction-check.json`必须是`content_matches: true`。内容指纹计算`messages + tools`及行顺序，不含`_meta`的轨迹时间戳。完整证据文件SHA会变化，这是预期；训练输入必须相同。已有一次完整重建126条轨迹、408/18内容匹配的[实测记录](../experiments/release-step256/data-reproduction.json)。这不等于声称在全新机器上重训权重逐位相同。

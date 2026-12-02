@@ -1,3 +1,4 @@
+# Historical v3 experiment: known unobservable query labels. Use v3p1 for new training.
 # Fresh LoRA on base, same 64-update pilot budget as the evaluated v2 checkpoint.
 model: models/Qwen3-8B-4bit
 train: true

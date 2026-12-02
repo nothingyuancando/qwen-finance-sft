@@ -45,7 +45,7 @@ def main():
          output / "expansion-tasks.json")
     for name, episodes in [("original-data", "original-episodes"), ("extra-data", "extra-episodes")]:
         python("export_execution_sft.py", "--episodes", output / episodes, "--output", output / name,
-               "--max-tokens", "3072")
+               "--max-tokens", "3072", "--historical-unobserved-ok")
     python("merge_execution_sft.py", "--base", output / "original-data", "--extra", output / "extra-data",
            "--frozen-manifest", output / "original-episodes/task-manifest.json",
            "--output", output / "data", "--max-tokens", "3072")
