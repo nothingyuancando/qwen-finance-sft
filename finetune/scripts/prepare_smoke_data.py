@@ -52,7 +52,7 @@ def main():
             raise FileExistsError(f"Refusing to replace modified data: {path}")
         path.write_text(content)
     print(f"Smoke fixtures ready: {output} (8 train / 2 valid / 2 test)")
-    print("仅验证训练链路；不可用于报告泛化能力或简历提升指标。")
+    print("仅验证训练链路；不可用于报告泛化能力或业务提升指标。")
 
 
 if __name__ == "__main__":

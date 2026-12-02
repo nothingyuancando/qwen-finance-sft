@@ -1,4 +1,4 @@
-# QuantPilot Agent Post-training Lab
+# QuantPilot 金融模型微调
 
 面向 [QuantPilot](https://github.com/nothingyuancando/QuantPilot) 的业务模型适配与验收工程。在 Apple M4 Pro / 24GB 上使用 **MLX、Qwen3-8B 4-bit、LoRA**，分别训练需求解析和工具执行 adapter，建立数据、训练、真实工具与产物验收的可追溯流程。
 
@@ -7,7 +7,7 @@
 - **[交互演示](demo/execution/index.html)**：手机/桌面视口、真实工具回放、最终源码与未修复案例。无需模型即可查看。
 - **[step256实验报告](docs/quantpilot-execution-step256-report.md)**：完整任务指标、失败分类和局部回退。
 - **[完整复现指南](docs/reproduce-execution.md)**：固定环境、数据重建、训练及成对评测。
-- [架构与工程边界](docs/architecture.md) · [项目表述与面试要点](docs/resume-and-interview.md)。
+- [架构与工程边界](docs/architecture.md)。
 
 ```bash
 python3 -m http.server 18764 --bind 127.0.0.1
@@ -84,7 +84,7 @@ uv run python scripts/check_public_assets.py
 | `benchmarks/` | 固定验收合同；参考动作不进入SFT |
 | `experiments/` | 指标、环境、哈希及失败证据摘要 |
 | `demo/execution/` | 无需模型的交互证据回放 |
-| `docs/` | 复现、架构、实验与岗位项目说明 |
+| `docs/` | 复现、架构、数据与实验报告 |
 
 模型/adapter权重、完整训练数据、原始轨迹、工作区、凭据均排除Git。ModelPort网关联调、生产Mission完整验收和真实研究任务成功率仍未完成。
 

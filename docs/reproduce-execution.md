@@ -17,7 +17,7 @@
 
 ```bash
 git clone https://github.com/nothingyuancando/qwen-finance-sft.git
-git -C qwen-finance-sft checkout --detach execution-step256-repro-v1
+git -C qwen-finance-sft checkout --detach execution-step256-repro-v1.1
 git clone https://github.com/nothingyuancando/QuantPilot.git QuantPilot-runtime
 git -C QuantPilot-runtime checkout --detach 8efd03c5de2a9fd741be9a14699529d5416f3576
 (cd QuantPilot-runtime && npm ci)
