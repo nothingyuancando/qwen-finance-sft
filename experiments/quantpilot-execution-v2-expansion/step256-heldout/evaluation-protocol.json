@@ -1,0 +1,11 @@
+{
+  "checkpoint": "finetune/outputs/adapters/qwen3-8b-quantpilot-execution-v2-expanded-step256",
+  "adapter_sha256": "01d2d8a86ccb68dcbdf63baf0a77ca3d4e6dd180b8a04f89c817c8cff189b284",
+  "microbatches": 256,
+  "optimizer_updates": 64,
+  "split": "holdout",
+  "expected_tasks_per_model": 12,
+  "task_manifest_sha256": "7a22dcda4979cb67c029831c58ab11cb6ecd2b6d560819aeca2eba7c114a99a9",
+  "engineering_target": "At least 2/12 additional passes; no financial-content/signature regressions. Not production efficacy evidence.",
+  "no_data_prompt_or_grader_changes_during_evaluation": true
+}

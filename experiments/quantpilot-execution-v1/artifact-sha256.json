@@ -1,0 +1,5 @@
+{
+  "datasets/processed/quantpilot-execution-v1-executed/train.jsonl": "c75990d68620405dfeac1d10ddfcbc8d587d1ca69be5ff33093d2d6f85d616e9",
+  "datasets/processed/quantpilot-execution-v1-executed/valid.jsonl": "f6eb0444fe987bd01f036ebfeec3ec93139d40ce6794972b020d77268c897b9b",
+  "finetune/outputs/adapters/qwen3-8b-quantpilot-v2-short64/adapters.safetensors": "b2722d029fcd14e8bfb9986008edb6abd51209e94b8639e201d412f5cda4df50"
+}

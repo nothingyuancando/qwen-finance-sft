@@ -1,0 +1,6 @@
+{
+  "attempt": "execution-v2-holdout-step256-01",
+  "valid_comparison": false,
+  "reason": "Local inference server exited during base run; 2 base PROVIDER_ERROR and all 12 adapter provider requests failed. Exclude entire pair; preserve raw outputs.",
+  "replacement": "Full paired rerun 02 using the same task manifest/checkpoint/grader, controlled server with retained logs; no selective retry."
+}

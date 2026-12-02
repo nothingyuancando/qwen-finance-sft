@@ -1,0 +1,19 @@
+{
+  "base": {
+    "tasks": 16,
+    "execution_seconds_total": 438.67906029100004,
+    "execution_seconds_median": 16.464715208500003,
+    "output_tokens": 14792,
+    "cached_input_tokens": 301650,
+    "note": "Execution stage excludes Next build; includes tool/runtime overhead. Early failures can be faster."
+  },
+  "adapter": {
+    "tasks": 16,
+    "execution_seconds_total": 431.7149701270001,
+    "execution_seconds_median": 24.441948438000022,
+    "output_tokens": 13642,
+    "cached_input_tokens": 370057,
+    "note": "Execution stage excludes Next build; includes tool/runtime overhead. Early failures can be faster."
+  },
+  "pair_wall_seconds": 901.9638281659991
+}

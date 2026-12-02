@@ -1,0 +1,25 @@
+{
+  "version": "execution-v2-final-20261202",
+  "task_manifest_sha256": "c2dddc522657e718ba2965671453c71d703c07297e181a9e6dd0152affff1008",
+  "splits": {
+    "train": 24,
+    "valid": 6,
+    "dev": 6,
+    "holdout": 12
+  },
+  "holdout_executed": false,
+  "training_executed": false,
+  "primary_metric": "complete_task_failure_rate",
+  "engineering_target": "At least 2/12 more heldout passes with no financial content/signature regressions; not statistical evidence of production efficacy.",
+  "limitations": [
+    "Authored synthetic fixtures",
+    "Six dev cases have correlated failures",
+    "Same task families across splits",
+    "No live market or product Mission/browser acceptance"
+  ],
+  "excluded_runs": [
+    "execution-v2-teacher-01: invalid authored tool parameters, zero SFT",
+    "execution-v2-teacher-02: ambiguous spacing wording, not used",
+    "execution-v2-base-dev-01: exploratory partial run, ambiguous spacing wording, excluded"
+  ]
+}

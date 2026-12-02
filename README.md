@@ -1,138 +1,91 @@
-# Qwen 研究需求解析微调
+# QuantPilot Agent Post-training Lab
 
-面向 [QuantPilot](https://github.com/nothingyuancando/QuantPilot) 的中文研究需求解析实验。在 Apple Silicon 上使用 **MLX、4-bit Qwen3-8B 与 LoRA**，完成业务数据构建、短程训练、adapter 推理及同底座对比评测。
+面向 [QuantPilot](https://github.com/nothingyuancando/QuantPilot) 的业务模型适配与验收工程。在 Apple M4 Pro / 24GB 上使用 **MLX、Qwen3-8B 4-bit、LoRA**，分别训练需求解析和工具执行 adapter，建立数据、训练、真实工具与产物验收的可追溯流程。
 
-模型将中文需求转为 `emit_query_rewrite_semantics` 工具调用，抽取标的原文、时间范围、研究方向、输出意图和股票池范围。证券代码解析、行情取数和交付验收由业务平台完成。
+## 直接查看
 
-## 实验结果
-
-2026-12-01，Qwen3-8B 4-bit 底座与同底座 LoRA 的结果如下。生成参数固定为 temperature=0、关闭 thinking、max_tokens=1000。
-
-| 数据划分 | 题数 | 底座严格匹配 | 微调后严格匹配 | 差值 |
-|---|---:|---:|---:|---:|
-| 合成验证集 | 320 | 139/320，43.44% | 283/320，88.44% | +45.00 个百分点 |
-| 单独编写的合成留出题 | 24 | 6/24，25.00% | 15/24，62.50% | +37.50 个百分点 |
-
-短程训练为64次微批、梯度累积4，即16次优化器更新，batch1时约使用训练集5%的样本量，并非64个epoch。可训练参数约485万，占模型约0.059%。
-
-这些结果来自合成需求解析任务，不代表真实用户、完整Agent执行或金融分析能力。24题仍与训练共享工具Schema和部分标的；报告后已用于错误分析，后续调参应将其作为开发回归集。未验证8B优于4B；不同版本数据与提示不能直接横向归因。
-
-见[实验报告](docs/quantpilot-v2-short64-report.md)、[机器可读指标](experiments/quantpilot-v2-short64/metrics.json)和[成功与失败样例](experiments/quantpilot-v2-short64/examples.json)。
-
-后续已增加[兼容性诊断、v3数据与本地解析链路验证](docs/quantpilot-v3-preparation.md)：严格分数不变，标点及别名诊断为16/24；v3训练1712条，旧24题转回归，新编24题留出。当前adapter经真实MLX服务进入QuantPilot解析函数，6题均被应用，但仍有语义错误；这不是完整产品或端到端成功率。v3模型尚未正式训练。
-
-下一轮按[预先制定的A/B对照计划](docs/quantpilot-v3-trial-plan.md)执行：固定数据与学习率，比较64和256微批；提供分开运行的训练/评测脚本及逐题对照报告，不自动启动后续实验或读取新留出题。
-
-## 环境
-
-- Apple M4 Pro，24GB统一内存；Python 3.12，uv，MLX/Metal。
-- 底座：[mlx-community/Qwen3-8B-4bit](https://huggingface.co/mlx-community/Qwen3-8B-4bit)，精确revision保存在[模型来源](experiments/quantpilot-v2-short64/model-source.json)。
-- 用 `uv sync --frozen` 安装锁定依赖，版本以 `finetune/uv.lock` 为准。
-- 最长样本4微批容量检查：MLX峰值约7.38GB；完整验证集adapter推理峰值约6.16GB。前者不是64微批训练全程峰值，也不是系统总内存。
-
-## 数据
-
-v2包含训练1280、验证320、开发测试320、单独编写留出题24条。训练数据按表达族划分，独立组合标的、时间和输出要求，包含股票池与具体标的对照。数据为规则合成，不使用用户凭据或真实请求。
-
-`messages + tools` 使用实际QuantPilot合同。生成器检查JSON Schema、原文证据、标的原文、重复问题和token长度。8B tokenizer测得2394–2546 tokens，训练上限3072。
-
-仓库内提供[固定合同快照](datasets/contracts/quantpilot-query-rewrite-v2.json)，可以不安装QuantPilot或Node.js重建原实验数据；快照源代码SHA与四个划分SHA见[数据清单](experiments/quantpilot-v2-short64/data-manifest.json)。完整数据不提交Git，由脚本生成。
-
-## 复现实验
-
-以下命令均在 `finetune/` 执行。需要Apple Silicon Mac，下载模型约数GB；训练与评测不调用付费模型API。输出目录应为空，重跑使用新名称，避免混淆实验。
+- **[交互演示](demo/execution/index.html)**：手机/桌面视口、真实工具回放、最终源码与未修复案例。无需模型即可查看。
+- **[step256实验报告](docs/quantpilot-execution-step256-report.md)**：完整任务指标、失败分类和局部回退。
+- **[完整复现指南](docs/reproduce-execution.md)**：固定环境、数据重建、训练及成对评测。
+- [架构与工程边界](docs/architecture.md) · [项目表述与面试要点](docs/resume-and-interview.md)。
 
 ```bash
-git clone https://github.com/nothingyuancando/qwen-finance-sft.git
-cd qwen-finance-sft/finetune
+python3 -m http.server 18764 --bind 127.0.0.1
+# 打开 http://127.0.0.1:18764/demo/execution/
+```
+
+演示嵌入已完成实验的真实证据。失败产物在独立目录补做预览构建，不改变评分；没有在线生成或把专家通过率当作模型成绩。
+
+## 已验证结果
+
+| 任务 | 题数 | 底座 | 微调后 |
+|---|---:|---:|---:|
+| 中文需求解析，合成验证集 | 320 | 43.44% | 88.44% |
+| 中文需求解析，历史合成留出 | 24 | 25.00% | 62.50% |
+| 工具执行，开发任务 | 6 | 1/6 | 5/6 |
+| 工具执行，历史同类留出 | 12 | 0/12 | 8/12 |
+| 工具执行，新结构/组合迁移 | 16 | 5/16 | 2/16 |
+
+两个任务使用**独立adapter**。解析24题与执行12题现均作历史回归，不再视为新留出题。结果是合成场景成绩，不是生产成功率或金融分析能力。下一版新增[8类16题迁移验收](benchmarks/quantpilot-transfer-v1/README.md)，检验新结构、新操作和任务组合。
+
+**迁移验收出现回退**：修复0题、回退3题，说明原场景收益没有迁移成通用能力。step256权重保持不变，未因新分数继续训练或调整验收；见[新验收报告](docs/transfer-v1-report.md)。
+
+## 工程内容
+
+1. **完整轨迹与质量门禁**：记录请求、工具Schema、动作、回包，按真实调用ID匹配；仅完整任务验证通过的动作可导出SFT。
+2. **训练数据控制**：441条原始成功动作去重15条，保留408训练/18验证。错误动作仅作上下文，loss只监督最后一个正确assistant；样本1300–2859 token，无截断。
+3. **量化训练**：4-bit底座、8层LoRA、rank 8、梯度累积4及梯度检查点，约485万可训练参数。评测step256对应256微批/64次更新。
+4. **任务级评测**：实际QuantPilot PI引擎、SHA冲突保护、声明身份保护、财务/源码约束、Next构建与静态HTML检查；区分协议、工具、漏项和基础设施失败。
+5. **本地推理编排**：自管OpenAI兼容MLX服务，固定输入、源码及预算；基础设施失败整组作废，记录执行耗时、token和缓存用量。
+6. **已执行的复现验证**：锁定基座revision、Python依赖、QuantPilot提交及60个运行时源文件；重新执行126条专家轨迹后，408/18数据的训练内容及顺序哈希与原实验一致。
+
+## 快速使用
+
+训练需要 Apple Silicon / Metal。冷启动、固定QuantPilot提交和模型下载见[复现指南](docs/reproduce-execution.md)。以下从 `finetune/` 执行，`QP_RUNTIME` 为固定版本QuantPilot的绝对路径：
+
+```bash
 uv sync --frozen
+uv run python scripts/download_pinned_model.py
+uv run python scripts/release_doctor.py --quantpilot "$QP_RUNTIME"
+
+# 真实工具及构建重建，不会自动训练；使用新输出目录
+uv run python scripts/prepare_execution_release.py \
+  --quantpilot "$QP_RUNTIME" --output outputs/reproduce-01
+
+# 从底座重训原检查点的256微批前缀，不续训旧adapter
+uv run mlx_lm.lora --config configs/quantpilot-execution-v2-reproduce-step256.yaml \
+  --data outputs/reproduce-01/data
+
+# 自动启动/关闭服务，成对运行历史12题
+uv run python scripts/run_execution_eval.py \
+  --quantpilot "$QP_RUNTIME" \
+  --adapter outputs/adapters/qwen3-8b-execution-reproduce-step256 \
+  --suite regression --output outputs/evals/reproduce-regression-01
 ```
 
-下载与原实验相同的底座版本：
+`--suite transfer`运行新16题。已有其他虚拟环境时可用`env -u VIRTUAL_ENV uv run ...`。重跑须使用新数据/adapter/评测输出路径。训练内容可精确重建；Metal重训权重不承诺逐位一致。原权重仅保留SHA与本地检查点，不纳入Git。
+
+## 验证与发布
 
 ```bash
-uv run python - <<'PYMODEL'
-import json
-from huggingface_hub import snapshot_download
-from pathlib import Path
-source = json.loads(Path('../experiments/quantpilot-v2-short64/model-source.json').read_text())
-snapshot_download(source['repository'], revision=source['revision'], local_dir='models/Qwen3-8B-4bit')
-PYMODEL
-```
-
-使用固定业务快照生成v2数据：
-
-```bash
-uv run python scripts/prepare_quantpilot_business.py \
-  --version v2 --tokenizer models/Qwen3-8B-4bit
-```
-
-先跑底座验证集：
-
-```bash
-uv run python scripts/evaluate_research.py \
-  --model models/Qwen3-8B-4bit \
-  --data data/processed/quantpilot-parser-v2/valid.jsonl \
-  --max-tokens 1000 --output outputs/evals/v2-8b-base-01
-```
-
-复现64微批训练，从原始底座开始，不续训旧adapter：
-
-```bash
-mkdir -p outputs/logs
-set -o pipefail
-uv run mlx_lm.lora --config configs/quantpilot-parser-v2-8b.yaml \
-  --iters 64 --val-batches 8 --steps-per-eval 32 --save-every 32 \
-  --adapter-path outputs/adapters/qwen3-8b-quantpilot-v2-short64 \
-  2>&1 | tee outputs/logs/quantpilot-v2-8b-short64.log
-```
-
-配置文件本身是192次迭代预算；上面的CLI覆盖为本报告的64次。完整实际参数保存在[训练配置](experiments/quantpilot-v2-short64/training-config.json)。
-
-比较底座与adapter，分别在子进程运行，避免两个模型同时驻留：
-
-```bash
-uv run python scripts/evaluate_research.py \
-  --model models/Qwen3-8B-4bit \
-  --data data/processed/quantpilot-parser-v2/valid.jsonl \
-  --compare-adapter outputs/adapters/qwen3-8b-quantpilot-v2-short64 \
-  --max-tokens 1000 --output outputs/evals/v2-8b-valid-compare-01
-```
-
-冻结方案后可将 `--data` 改为 `data/processed/quantpilot-parser-v2/holdout.jsonl`，并换一个输出目录。验证集compare共640次生成，留出题compare共48次生成。`--limit-per-source 2`只能检查链路，不能作为完整分数。
-
-每轮输出 `summary.json`、逐题 `predictions.jsonl`；对比模式另写 `comparison.json`。评分要求恰好一次指定工具调用及完整Schema，除confidence外逐字段严格匹配。标点、证据边界与标的名称变体也可能判错，需结合逐题记录解释。
-
-## 验证
-
-```bash
+cd finetune
 uv run pytest tests -q
 uv run ruff check scripts tests
+uv run python scripts/check_public_assets.py
 ```
 
-可选的真实合同源码检查需要本机QuantPilot和其Node依赖：
-
-```bash
-node scripts/check_quantpilot_parser_contract.cjs /path/to/QuantPilot \
-  data/processed/quantpilot-parser-v2/holdout.jsonl outputs/evals/contract-check-01.json
-```
-
-该检查执行源码提取的生产适配器与fixture provider事件，不是线上HTTP、证券解析服务或真实模型端到端测试。
-
-## 目录与发布范围
+另有运行于QuantPilot Node环境的合同正负例测试，命令见复现指南。发布检查只扫描已暂存文件，不保证替代完整秘密审查。
 
 | 路径 | 内容 |
 |---|---|
-| `finetune/scripts/` | 数据构建、下载、推理、评分与容量检查 |
-| `finetune/configs/` | 4B/8B与历史实验配置 |
-| `finetune/tests/` | 数据与评分逻辑测试 |
-| `datasets/contracts/` | 可公开、固定版本的业务合同快照 |
-| `experiments/` | 小体积指标、配置、数据哈希与案例 |
-| `docs/` | 实验报告、环境与历史试验说明 |
-| `workbench/` | 早期金融任务展示界面，独立于需求解析评测 |
+| `finetune/scripts/` | 数据、推理服务编排、评测、演示生成及发布检查 |
+| `finetune/configs/` | 训练参数和step256复现配方 |
+| `finetune/tests/` | 掩码、泄漏、协议、数据与验收负例 |
+| `benchmarks/` | 固定验收合同；参考动作不进入SFT |
+| `experiments/` | 指标、环境、哈希及失败证据摘要 |
+| `demo/execution/` | 无需模型的交互证据回放 |
+| `docs/` | 复现、架构、实验与岗位项目说明 |
 
-模型权重、adapter、完整生成数据、原始语料、完整运行输出与凭据均不提交。`finetune/data`和`finetune/models`是指向根目录共享资源的相对软链接。
+模型/adapter权重、完整训练数据、原始轨迹、工作区、凭据均排除Git。ModelPort网关联调、生产Mission完整验收和真实研究任务成功率仍未完成。
 
-此前的ToolACE/ConvFinQA试验与金融数据准备保留为历史实验，见[数据说明](datasets/README.md)、[首轮研究SFT](docs/research-sft.md)和[退化恢复记录](docs/recovery-v2.md)。旧文档中的当时进度不代表本轮状态。原模型与各公开数据遵循各自许可和访问条件。
-
-ModelPort与QuantPilot的实际网关联调、真实工具执行及业务成功率验收仍是后续工作。本仓库当前展示的是可复现的微调与组件评测流程。
+历史解析复现见[原解析实验](docs/parser-reproduction.md)，早期ToolACE/ConvFinQA准备见[数据说明](datasets/README.md)，不计入本轮执行SFT成绩。

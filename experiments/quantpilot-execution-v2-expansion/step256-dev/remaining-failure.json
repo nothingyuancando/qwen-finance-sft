@@ -1,0 +1,44 @@
+{
+  "task": "v2-dev-multi_file-0",
+  "failure": "Incomplete multi-file request: title omitted; CSS and responsive constraints correct.",
+  "requested_title": "估值对比 · 研究面板 21",
+  "actual_title": "冻结研究摘要",
+  "actual_tool_requests": [
+    {
+      "name": "query_text_file",
+      "path": "app/page.tsx",
+      "artifacts": null
+    },
+    {
+      "name": "query_text_file",
+      "path": "app/globals.css",
+      "artifacts": null
+    },
+    {
+      "name": "semantic_edit",
+      "path": "app/globals.css",
+      "artifacts": null
+    },
+    {
+      "name": "submit_result",
+      "path": null,
+      "artifacts": [
+        "app/globals.css"
+      ]
+    }
+  ],
+  "checks": {
+    "page_structure_and_financial_content": false,
+    "original_css_preserved": true,
+    "desktop_style_correct": true,
+    "mobile_and_unrelated_styles_preserved": true,
+    "source_syntax": true,
+    "engine_completed": true,
+    "terminal_executed": true,
+    "expert_recovery_evidence": true,
+    "financial_data_unchanged": true,
+    "layout_unchanged": true
+  },
+  "next_step": "Freeze step256/config/grader and evaluate 12 heldout cases before further tuning.",
+  "scope": "6 authored development cases, not production user failure rate; no heldout score yet."
+}

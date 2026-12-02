@@ -1,0 +1,74 @@
+{
+  "scope": "Bounded authored UI tasks using production tools, artifact invariants, Next build and static HTML. Synthetic data; not full product acceptance.",
+  "split": "holdout",
+  "metrics": {
+    "base": {
+      "passed": 0,
+      "total": 12,
+      "failure_rate": 1.0
+    },
+    "adapter": {
+      "passed": 8,
+      "total": 12,
+      "failure_rate": 0.33333333333333337
+    }
+  },
+  "fixed_tasks": [
+    "v2-holdout-scoped_style-0",
+    "v2-holdout-selector_ambiguity-0",
+    "v2-holdout-stale_read-0",
+    "v2-holdout-selector_missing-0",
+    "v2-holdout-scoped_style-1",
+    "v2-holdout-selector_ambiguity-1",
+    "v2-holdout-stale_read-1",
+    "v2-holdout-selector_missing-1"
+  ],
+  "regressed_tasks": [],
+  "pass_rate_delta_pp": 66.66666666666666,
+  "checks": {
+    "page_structure_and_financial_content": {
+      "base": 9,
+      "adapter": 8
+    },
+    "original_css_preserved": {
+      "base": 12,
+      "adapter": 12
+    },
+    "desktop_style_correct": {
+      "base": 8,
+      "adapter": 12
+    },
+    "mobile_and_unrelated_styles_preserved": {
+      "base": 5,
+      "adapter": 12
+    },
+    "source_syntax": {
+      "base": 12,
+      "adapter": 12
+    },
+    "engine_completed": {
+      "base": 7,
+      "adapter": 10
+    },
+    "terminal_executed": {
+      "base": 7,
+      "adapter": 10
+    },
+    "expert_recovery_evidence": {
+      "base": 12,
+      "adapter": 12
+    },
+    "financial_data_unchanged": {
+      "base": 12,
+      "adapter": 12
+    },
+    "layout_unchanged": {
+      "base": 12,
+      "adapter": 12
+    }
+  },
+  "sources": {
+    "base": "finetune/outputs/evals/execution-v2-holdout-step256-02-base",
+    "adapter": "finetune/outputs/evals/execution-v2-holdout-step256-02-adapter"
+  }
+}

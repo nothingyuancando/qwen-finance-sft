@@ -1,0 +1,23 @@
+{
+  "sourceHashes": {
+    "src/lib/agent/pi/run-engine.ts": "68670997c832613d3e6b857f9399d6fcd4b9b5658aaf129720d97c3fe3647e38",
+    "src/lib/agent/tools/semantic-edit.ts": "d1637738a593efb53fd2460755afd7b0353db4ed48987b394d646aa4c7cd13a1",
+    "src/lib/agent/tools/structured-read.ts": "eab03cd6cab5af7c06eef23f5055beed138759817c090d159e9094aea125902f",
+    "src/lib/agent/tools/submit-result.ts": "36383586900299eace80ad33fdd4f7eabd972817d167508915a742ab65077231",
+    "src/lib/services/pi-agent-prompts.ts": "cdb0580d0c579901a208f77992b308ac97ebd816bbb1567ffc19dc7075c5615a",
+    "src/lib/agent/providers/openai-compatible.ts": "330c5cea87b704c9b77eebb9733ccf1196739e99082808b7e98a219726f1c63b",
+    "run_transfer_eval.mts": "dab1fa55757ec8d2bc7af21a289ac69648fc7b292048af41318354e33dbd5e64",
+    "transfer_tasks.mts": "b1de613c30c830c09a3ea40ed70afd6afebc7c82f31537c7fd15835c3c82cbf5",
+    "transfer_contracts.mts": "96c8312e4f4b55259e91815b7b8233f2001223f17ef0e566778b2e2bb098cb99"
+  },
+  "taskManifestSha256": "e43d0b2ecf2e4976e8915d32b160e6d6785de3470969884b6478d73908e071f4",
+  "settings": {
+    "maxTurns": 16,
+    "maxTokens": 24000,
+    "maxTokensPerTurn": 1400,
+    "timeoutMs": 240000,
+    "temperature": 0,
+    "thinking": false
+  },
+  "scope": "Broader synthetic acceptance only. No SFT export, no live finance/Mission/visual acceptance. Source AST and bounded CSS contracts."
+}

@@ -1,0 +1,80 @@
+{
+  "mode": "base",
+  "scope": "Bounded tasks using real production engine/tools and Next build; fixture financial data, local commit callback, no Linux namespace, no market/network/auth/visual QA or full product Mission acceptance.",
+  "fixtureSource": "src/lib/domains/finance/agent-tools/dashboard-spec.test.ts",
+  "fixtureSourceSha256": "18122c2fb58c8ebd7efa3dbd09016a7bc8fe05f77d754e16c510c47c9155aaed",
+  "teacher": "base",
+  "n": 4,
+  "passed": 4,
+  "failureRate": 0,
+  "results": [
+    {
+      "id": "base-standard-100",
+      "kind": "standard",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "engine_completed": true,
+        "terminal_executed": true,
+        "target_change": true,
+        "unrelated_page_unchanged": true,
+        "financial_data_unchanged": true,
+        "source_syntax": true
+      },
+      "buildPassed": true,
+      "sftRows": 0,
+      "turns": 2
+    },
+    {
+      "id": "base-edit_recovery-101",
+      "kind": "edit_recovery",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "engine_completed": true,
+        "terminal_executed": true,
+        "target_change": true,
+        "unrelated_page_unchanged": true,
+        "financial_data_unchanged": true,
+        "source_syntax": true
+      },
+      "buildPassed": true,
+      "sftRows": 0,
+      "turns": 4
+    },
+    {
+      "id": "base-schema_repair-102",
+      "kind": "schema_repair",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "engine_completed": true,
+        "terminal_executed": true,
+        "target_change": true,
+        "unrelated_page_unchanged": true,
+        "financial_data_unchanged": true,
+        "source_syntax": true
+      },
+      "buildPassed": true,
+      "sftRows": 0,
+      "turns": 4
+    },
+    {
+      "id": "base-normal_submit-103",
+      "kind": "normal_submit",
+      "split": "holdout",
+      "passed": true,
+      "checks": {
+        "engine_completed": true,
+        "terminal_executed": true,
+        "target_change": true,
+        "unrelated_page_unchanged": true,
+        "financial_data_unchanged": true,
+        "source_syntax": true
+      },
+      "buildPassed": true,
+      "sftRows": 0,
+      "turns": 3
+    }
+  ]
+}

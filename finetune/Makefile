@@ -27,3 +27,13 @@ prepare-research:
 train-research:
 	@test -s data/processed/research-v1/train.jsonl -a -s data/processed/research-v1/valid.jsonl -a -s data/processed/research-v1/test.jsonl || (echo "Run make prepare-research first"; exit 1)
 	uv run mlx_lm.lora --config configs/research.yaml
+
+.PHONY: release-check
+release-check:
+	@test -n "$(QP_RUNTIME)" || (echo "Set QP_RUNTIME to the pinned QuantPilot path"; exit 1)
+	uv run ruff check scripts tests
+	uv run pytest tests -q
+	uv run python scripts/release_doctor.py --quantpilot "$(QP_RUNTIME)"
+	cd "$(QP_RUNTIME)" && node --import tsx "$(CURDIR)/tests/test_execution_v2.mts" "$(QP_RUNTIME)"
+	cd "$(QP_RUNTIME)" && node --import tsx "$(CURDIR)/tests/test_transfer_contracts.mts" "$(QP_RUNTIME)"
+	cd "$(QP_RUNTIME)" && node --import tsx "$(CURDIR)/tests/test_demo_evidence.mts" "$(QP_RUNTIME)"

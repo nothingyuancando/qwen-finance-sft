@@ -1,0 +1,14 @@
+{
+  "sourceHashes": {
+    "src/lib/agent/pi/run-engine.ts": "68670997c832613d3e6b857f9399d6fcd4b9b5658aaf129720d97c3fe3647e38",
+    "src/lib/agent/tools/semantic-edit.ts": "d1637738a593efb53fd2460755afd7b0353db4ed48987b394d646aa4c7cd13a1",
+    "src/lib/agent/tools/structured-read.ts": "eab03cd6cab5af7c06eef23f5055beed138759817c090d159e9094aea125902f",
+    "src/lib/agent/tools/submit-result.ts": "36383586900299eace80ad33fdd4f7eabd972817d167508915a742ab65077231",
+    "src/lib/services/pi-agent-prompts.ts": "cdb0580d0c579901a208f77992b308ac97ebd816bbb1567ffc19dc7075c5615a",
+    "collect_execution_v2.mts": "9ad1d721b4aaaea0f39c71e6070d0094038d998c4bb20678bff7812ec13f9024",
+    "execution_tasks_v2.mts": "82ecc420a07d45d87690f809d890fc4535ae335d4d0739e9fbae75b18646f417",
+    "execution_validator_v2.mts": "e3276b171042e00b55cea4cb0079d646641d23b3aa17fec6ab895919e5f14902"
+  },
+  "taskManifestSha256": "c2dddc522657e718ba2965671453c71d703c07297e181a9e6dd0152affff1008",
+  "scope": "Production engine/tools, authored synthetic UI fixtures, deterministic expert labels, local commit callback; no live market, product Mission acceptance or browser visual QA."
+}

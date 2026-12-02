@@ -1,0 +1,31 @@
+{
+  "source": "real production tools and engine, deterministic expert actions in fixture workspaces",
+  "episode_summary_sha256": "6374d300c48c2a5ffc56e7b899e320a25ede857997534b361e319e6bd5d55f2c",
+  "rows": {
+    "train": 336,
+    "valid": 0
+  },
+  "tokens_min": 1302,
+  "tokens_max": 2859,
+  "kinds": {
+    "train": {
+      "scoped_style": 48,
+      "multi_file": 80,
+      "selector_ambiguity": 48,
+      "export_identity": 48,
+      "stale_read": 64,
+      "selector_missing": 48
+    },
+    "valid": {}
+  },
+  "rejected": [],
+  "exact_duplicates_removed": [],
+  "limitations": [
+    "Tiny executed seed, not production user distribution",
+    "No independently trained execution model yet",
+    "Fixture financial data and local commit callback, not full Mission acceptance",
+    "Same tool families across splits; different fixture instances, not broad OOD generalization",
+    "No truncation; inspect lengths and memory before training",
+    "Heldout model episodes are not included in SFT"
+  ]
+}

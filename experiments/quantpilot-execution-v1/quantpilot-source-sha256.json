@@ -1,0 +1,9 @@
+{
+  "src/lib/agent/pi/run-engine.ts": "68670997c832613d3e6b857f9399d6fcd4b9b5658aaf129720d97c3fe3647e38",
+  "src/lib/services/pi-agent-prompts.ts": "cdb0580d0c579901a208f77992b308ac97ebd816bbb1567ffc19dc7075c5615a",
+  "src/lib/domains/finance/agent-tools/dashboard-spec.ts": "6fba38fcc262103ae532f38fb577ad6d0b40e3766aa78ee7b75ef3ca9aefe8e8",
+  "src/lib/agent/tools/structured-read.ts": "eab03cd6cab5af7c06eef23f5055beed138759817c090d159e9094aea125902f",
+  "src/lib/agent/tools/semantic-edit.ts": "d1637738a593efb53fd2460755afd7b0353db4ed48987b394d646aa4c7cd13a1",
+  "src/lib/agent/tools/submit-result.ts": "36383586900299eace80ad33fdd4f7eabd972817d167508915a742ab65077231",
+  "src/lib/domains/finance/agent-tools/dashboard-spec.test.ts": "18122c2fb58c8ebd7efa3dbd09016a7bc8fe05f77d754e16c510c47c9155aaed"
+}
