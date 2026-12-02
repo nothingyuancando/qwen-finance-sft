@@ -1,0 +1,42 @@
+{
+  "adapter_path": "outputs/adapters/qwen3-8b-execution-v3p1-grounded256",
+  "batch_size": 1,
+  "clear_cache_threshold": 0,
+  "config": "configs/quantpilot-execution-v3p1-grounded256.yaml",
+  "data": "data/processed/quantpilot-execution-v3p1-grounded",
+  "fine_tune_type": "lora",
+  "grad_accumulation_steps": 4,
+  "grad_checkpoint": true,
+  "iters": 256,
+  "learning_rate": 1e-05,
+  "lora_parameters": {
+    "rank": 8,
+    "dropout": 0.05,
+    "scale": 16.0
+  },
+  "lr_schedule": null,
+  "mask_prompt": true,
+  "max_seq_length": 3584,
+  "model": "models/Qwen3-8B-4bit",
+  "num_layers": 8,
+  "optimizer": "adam",
+  "optimizer_config": {
+    "adam": {},
+    "adamw": {},
+    "muon": {},
+    "sgd": {},
+    "adafactor": {}
+  },
+  "project_name": null,
+  "report_to": null,
+  "resume_adapter_file": null,
+  "save_every": 64,
+  "seed": 42,
+  "steps_per_eval": 256,
+  "steps_per_report": 8,
+  "test": false,
+  "test_batches": 500,
+  "train": true,
+  "trust_remote_code": false,
+  "val_batches": -1
+}

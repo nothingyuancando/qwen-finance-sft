@@ -1,5 +1,7 @@
 # v3 pilot256 实测与标注修正
 
+本文保留当时的 v3 结果和修正记录。修正版现已训练并完成评测，见 [v3.1 实测报告](execution-v3p1-evaluation.md)。
+
 2026-12-02，v3完成256微批/64次更新，最终84条验证loss为0.034，初始1.043。检查点SHA见[训练记录](../experiments/quantpilot-execution-v3-pilot256/training-summary.json)。训练数据和权重均按实际使用版本保留，未改写原实验。
 
 | 固定任务 | 底座本轮复测 | v2历史检查点 | v3本轮 |
