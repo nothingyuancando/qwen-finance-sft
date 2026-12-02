@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "updates": 1,
+  "groups": 2,
+  "rollouts": 4,
+  "sample_only": false,
+  "wall_seconds": 216.72471720799876,
+  "peak_memory_bytes": 7111927748,
+  "claim": "Pipeline smoke only; no effectiveness claim. Zero-variance groups skip updates."
+}

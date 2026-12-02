@@ -1,0 +1,37 @@
+[
+  {
+    "group": 0,
+    "task": "grpo-train-100",
+    "rewards": [
+      -0.06,
+      1
+    ],
+    "advantages": [
+      -0.9999999811320758,
+      0.9999999811320758
+    ],
+    "updated": true,
+    "passed": 1,
+    "loss": 1.4901161193847656e-08,
+    "gradient_norm": 0.7862432599067688,
+    "max_old_logp_drift": 0.0,
+    "sampling_full_logp_drift_max": 0.224822998046875,
+    "sampling_full_logp_drift_mean": 0.0018968646590774123,
+    "adapter_sha256": "3ac1da26929a73c026e4e8a3ed6816a91892ffb7c161c3043387c2e4c7e544a6"
+  },
+  {
+    "group": 1,
+    "task": "grpo-train-101",
+    "rewards": [
+      -0.06,
+      -0.06
+    ],
+    "advantages": [
+      0.0,
+      0.0
+    ],
+    "updated": false,
+    "passed": 0,
+    "skip_reason": "zero_reward_variance"
+  }
+]
