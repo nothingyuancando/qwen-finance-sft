@@ -31,7 +31,7 @@ def train(config):
     from mlx_lm.tuner.utils import load_adapters
 
     cfg = {**config, **VARIANTS[config["variant"]]}
-    tools_mode = cfg.get("environment") in {"quantpilot_tools", "finance_quick"}
+    tools_mode = cfg.get("environment") in {"quantpilot_tools", "finance_quick", "finance_formal"}
     if any(
         cfg[k] < 1
         for k in ["batches", "policy_epochs", "prompts_per_batch", "max_turns", "max_new_tokens"]
@@ -90,7 +90,11 @@ def train(config):
     if tools_mode:
         from agentic_benchmark import runtime_hashes
 
-        if cfg.get("environment") == "finance_quick":
+        if cfg.get("environment") == "finance_formal":
+            from finance_formal_env import TrainingEnvironment
+
+            bridge = TrainingEnvironment(cfg, output)
+        elif cfg.get("environment") == "finance_quick":
             from finance_quick_env import TrainingEnvironment
 
             bridge = TrainingEnvironment(cfg, output)
@@ -117,9 +121,14 @@ def train(config):
         protocol["tool_rollout_source_sha256"] = digest(
             Path(__file__).parents[1] / "agentic_tools.py"
         )
-        if cfg.get("environment") == "finance_quick":
+        if cfg.get("environment") in {"finance_quick", "finance_formal"}:
             protocol["reward_source_sha256"] = digest(
-                Path(__file__).parents[1] / "finance_quick_env.py"
+                Path(__file__).parents[1]
+                / (
+                    "finance_formal_env.py"
+                    if cfg["environment"] == "finance_formal"
+                    else "finance_quick_env.py"
+                )
             )
             protocol["snapshot_sha256"] = digest(cfg["snapshots"])
     (output / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n")
@@ -148,6 +157,7 @@ def train(config):
             and sampled_tokens < cfg["max_sampled_tokens"]
         ):
             row = rows[sampled_groups % len(rows)]
+            cfg["actor_version"] = f"{protocol['initial_adapter_sha256']}:update-{updated}"
             trajectories = []
             for _ in range(cfg["group_size"]):
                 trajectory = (
@@ -258,6 +268,24 @@ def train(config):
                     mx.eval(e["reference"])
                     mx.clear_cache()
             model.update(current_weights)
+            if cfg.get("environment") == "finance_formal":
+                with (output / "policy-replay.jsonl").open("a") as replay:
+                    for t in usable:
+                        for e in t["events"]:
+                            replay.write(
+                                json.dumps(
+                                    {
+                                        **e,
+                                        "old": e["old"].tolist(),
+                                        "reference": e["reference"].tolist(),
+                                        "advantage": t["advantage"],
+                                        "reference_policy_sha256": protocol[
+                                            "initial_adapter_sha256"
+                                        ],
+                                    }
+                                )
+                                + "\n"
+                            )
             record["entropy"] = sum(entropy_values) / len(entropy_values)
             if numerical_drifts:
                 record["cached_full_logp_drift_mean"] = sum(numerical_drifts) / len(
@@ -355,6 +383,8 @@ def train(config):
             "selected_checkpoint": str(output / f"step-{updated:04d}") if updated else str(initial),
             "checkpoint_is_unchanged_sft": updated == 0,
             "attempted_groups": sampled_groups,
+            "raw_trajectories": sampled_groups * cfg["group_size"],
+            "reward_varying_groups": sum(a["reward_std"] >= 1e-8 for a in attempts),
             "batches": batches,
             "budget_mode": cfg.get("budget_mode", "batches"),
             "discarded_partial_trajectories": len(pending),

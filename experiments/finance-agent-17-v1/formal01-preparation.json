@@ -1,0 +1,141 @@
+{
+  "status": "data_prepared_model_training_not_run",
+  "date": "2026-12-03",
+  "audit": {
+    "task_counts": {
+      "train": 150,
+      "dev": 40,
+      "acceptance": 100
+    },
+    "securities": {
+      "train": [
+        "000001",
+        "000333",
+        "000651",
+        "000858",
+        "002415",
+        "600000",
+        "600030",
+        "600036",
+        "600104",
+        "600276",
+        "600519",
+        "600887",
+        "600900",
+        "601166",
+        "601318",
+        "601398"
+      ],
+      "dev": [
+        "000725",
+        "002594",
+        "600309",
+        "600690",
+        "601012",
+        "601288"
+      ],
+      "acceptance": [
+        "000002",
+        "002475",
+        "600028",
+        "600031",
+        "600048",
+        "600050",
+        "601088",
+        "601328",
+        "601601",
+        "601668"
+      ]
+    },
+    "captured_sources": 128,
+    "families": {
+      "train": 20,
+      "dev": 17,
+      "acceptance": 20
+    },
+    "recovery_tasks": {
+      "train": 38,
+      "dev": 10,
+      "acceptance": 25
+    },
+    "exact_user_overlap": 0,
+    "security_overlap": 0,
+    "limitations": [
+      "Source-disjoint securities but shared financial tool and page compiler families.",
+      "Not a production Mission or unrestricted code-generation benchmark.",
+      "Financial data is captured-current, not certified historical PIT.",
+      "1500 actions arise from 150 complete ten-operation reference tasks; no repeated padding actions.",
+      "Historical 760 train / 84 valid page actions remain separate, not relabelled as 844 training rows."
+    ],
+    "sft_actions": {
+      "train": 1500,
+      "valid": 400
+    },
+    "token_preflight": {
+      "train": {
+        "max_tokens": 3480,
+        "rows_checked": 1500,
+        "truncated_rows": 0,
+        "assistant_prefix_verified": true
+      },
+      "valid": {
+        "max_tokens": 3527,
+        "rows_checked": 400,
+        "truncated_rows": 0,
+        "assistant_prefix_verified": true
+      }
+    },
+    "reference_validation": "Actual tool execution + independent numeric/artifact contracts; Next build runs during policy training/evaluation, not SFT reference export."
+  },
+  "hardware": {
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "machine": "arm64",
+    "physical_memory_bytes": 25769803776
+  },
+  "budgets_not_completed_results": {
+    "sft_updates": 375,
+    "continued_updates": 100,
+    "raw_rl_groups": 100,
+    "group_size": 4,
+    "raw_rl_trajectories": 400,
+    "max_rl_updates": 100
+  },
+  "providers": {
+    "eastmoney_financial_responses": 32,
+    "tencent_market_responses": 96
+  },
+  "reference_episodes_verified": 190,
+  "next_build_integration_test_passed": true,
+  "model_identity": {
+    "config": "507a6701220524eb8b283425bf0856a9ae4f21f4052e563896ddd668994b1dc7",
+    "weights": {
+      "model.safetensors": "0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f"
+    }
+  },
+  "dataset_manifest_sha256": "319d6771a69ce6971dc91f4d9cf3378d6f86785d3c5654145f96504cd94b8362",
+  "task_manifest_sha256": {
+    "train": "cf2b9182b75d7a1058f22f126a8107b59449b31c522746a7dcd7b65c4cbec865",
+    "dev": "0c985d39df8ea1f219f5b9dd38f3addd3fc92a680ddea9e0c142a300de37f199",
+    "acceptance": "23f153e490fd7fdc57e43aa9df9da371d5c3180794e500517bb118b2355bd924"
+  },
+  "sft_sha256": {
+    "train": "0d4dd7a69b0bcb4f915e6b1d80674ae636df27dd84fbed22675ebe0b3dcc8d53",
+    "valid": "e0dd121122aa139f4ba2410a94e0cef68474ce32546ccdf46c26bac5226ef1cf"
+  },
+  "implementation_sha256": {
+    "finance_formal.py": "d36cf2f9a214a4b16df18fd1f594c4afd98ab0463bf8453215487e421706757c",
+    "finance_formal_env.py": "a5e29f52cf09afb3ab806fb9791594432e73cc34459521cc11bed9570254be7b",
+    "finance_formal_data.py": "ed444259d184616cea31d25c4565ad2e97ebef689a7ea525d1a8041d63e6c3bd",
+    "finance_formal_bridge.mts": "44d88f210bbe9efbeb9f58e86e71c8d5b05687c504e231f02d2cdce8948fd85c"
+  },
+  "versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.24.1",
+    "httpx": "0.29.0",
+    "jsonschema": "4.26.0"
+  },
+  "scope": "Two-security financial/market retrieval, deterministic calculation and constrained HTML/Next compilation; production QuantPilot API validator, custom context/execution loop. Not unrestricted TSX editing, production Mission integration, or historical PIT certification.",
+  "formal_model_evaluations_completed": 0,
+  "measured_improvements": null
+}
