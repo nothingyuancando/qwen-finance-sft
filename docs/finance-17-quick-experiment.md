@@ -43,6 +43,8 @@ cd /Users/tsaiyuan/Desktop/projects/QuantPilot
 npm run dev:market
 ```
 
+保持该终端运行。另一个终端执行 `curl -fsS http://127.0.0.1:8000/health`，确认返回 `{"status":"ok","service":"quantpilot-market-data"}` 后再启动实验。脚本会在创建新结果目录前检查此服务，且本地采集不经过环境代理。端口拒绝连接时训练尚未开始；已产生的旧失败目录保留，重试换新目录即可，不必重新下载模型。
+
 在实验终端执行：
 
 ```bash

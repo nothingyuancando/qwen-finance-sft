@@ -142,6 +142,7 @@ def test_prepare_creates_only_17b_configs_and_detects_edits(tmp_path, monkeypatc
     import yaml
 
     monkeypatch.setattr(quick, "collect", lambda qp, data, end: snapshots())
+    monkeypatch.setattr(quick, "check_market_service", lambda: None)
     run = tmp_path / "run"
     quick.prepare(
         SimpleNamespace(
@@ -178,3 +179,43 @@ def test_sft_throughput_uses_total_tokens_over_total_training_time():
     }
     assert supervised_throughput(summary) == pytest.approx(200 / 15)
     assert supervised_throughput({"reports": {"train": []}}) is None
+
+
+def test_missing_market_service_does_not_create_experiment_directory(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import finance_quick as quick
+    import httpx
+
+    def unavailable(url, **kwargs):
+        assert url == "http://127.0.0.1:8000/health"
+        assert kwargs["trust_env"] is False
+        raise httpx.ConnectError("refused")
+
+    monkeypatch.setattr(quick.httpx, "get", unavailable)
+    run = tmp_path / "not-created"
+    with pytest.raises(quick.MarketServiceUnavailable, match="npm run dev:market"):
+        quick.prepare(SimpleNamespace(run=run, quantpilot=tmp_path))
+    assert not run.exists()
+
+
+def test_preflight_checks_service_identity(monkeypatch):
+    import finance_quick as quick
+    import httpx
+
+    def response(body):
+        return httpx.Response(
+            200, json=body, request=httpx.Request("GET", "http://127.0.0.1:8000/health")
+        )
+
+    monkeypatch.setattr(
+        quick.httpx, "get", lambda *a, **k: response({"status": "ok", "service": "another-service"})
+    )
+    with pytest.raises(quick.MarketServiceUnavailable):
+        quick.check_market_service()
+    monkeypatch.setattr(
+        quick.httpx,
+        "get",
+        lambda *a, **k: response({"status": "ok", "service": "quantpilot-market-data"}),
+    )
+    quick.check_market_service()

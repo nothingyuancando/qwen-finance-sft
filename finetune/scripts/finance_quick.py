@@ -38,6 +38,27 @@ SETTINGS = {
 }
 
 
+class MarketServiceUnavailable(RuntimeError):
+    pass
+
+
+def check_market_service():
+    try:
+        response = httpx.get("http://127.0.0.1:8000/health", timeout=3, trust_env=False)
+        response.raise_for_status()
+        body = response.json()
+        if body.get("service") != "quantpilot-market-data" or body.get("status") != "ok":
+            raise ValueError("Unexpected service on port 8000")
+    except (httpx.HTTPError, ValueError, AttributeError) as error:
+        raise MarketServiceUnavailable(
+            "QuantPilot market API is not available at http://127.0.0.1:8000. "
+            "In another terminal run:\ncd /Users/tsaiyuan/Desktop/projects/QuantPilot\nnpm run dev:market\n"
+            "Wait for curl -fsS http://127.0.0.1:8000/health to return "
+            '{"status":"ok","service":"quantpilot-market-data"}, then rerun. '
+            "No model training has started and no new output directory was created."
+        ) from error
+
+
 def run_source_hashes(qp):
     paths = [
         Path(__file__),
@@ -115,7 +136,10 @@ def collect(qp, data, end):
         }
         try:
             response = httpx.get(
-                f"http://127.0.0.1:8000/api/v1/quotes/history/{symbol}", params=query, timeout=45
+                f"http://127.0.0.1:8000/api/v1/quotes/history/{symbol}",
+                params=query,
+                timeout=45,
+                trust_env=False,
             )
             response.raise_for_status()
         except httpx.HTTPError as e:
@@ -221,6 +245,7 @@ def export_reference(qp, data, snapshots):
 
 def prepare(args):
     run, qp = args.run.resolve(), args.quantpilot.resolve()
+    check_market_service()
     run.mkdir(parents=True, exist_ok=False)
     data = run / "data"
     data.mkdir()
@@ -567,6 +592,7 @@ def ensure_model_identity(run):
 def suite(args):
     if args.run.exists():
         raise ValueError("Use a fresh --run directory; completed stages are never overwritten")
+    check_market_service()
     start = time.monotonic()
 
     def command(*extra):
@@ -740,4 +766,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except MarketServiceUnavailable as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        raise SystemExit(2) from None
+    except subprocess.CalledProcessError as error:
+        print(
+            f"Experiment stage exited with code {error.returncode}; inspect the stage error above. Completed outputs were retained.",
+            file=sys.stderr,
+        )
+        raise SystemExit(error.returncode) from None
