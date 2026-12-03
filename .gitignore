@@ -1,9 +1,5 @@
 # Local assets and experiment artifacts
 /models/
-/datasets/raw/
-/datasets/processed/
-# Pending human review; do not publish or train until explicitly approved.
-/datasets/review/
 /finetune/outputs/
 # Existing workbench keeps its own Git history
 /agent-service-toolkit/

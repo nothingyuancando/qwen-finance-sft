@@ -66,6 +66,8 @@ def run_source_hashes(qp):
         Path(__file__).with_name("finance_quick_env.py"),
         Path(__file__).with_name("finance_quick_bridge.mts"),
         Path(__file__).with_name("agentic_tools.py"),
+        Path(__file__).with_name("agentic_benchmark.py"),
+        Path(__file__).with_name("grpo_math.py"),
         Path(__file__).parent / "parser_lab/trainer.py",
         Path(__file__).parent / "parser_lab/algorithms.py",
         Path(__file__).parent / "parser_lab/sft.py",

@@ -1,11 +1,9 @@
-"""Shared real-tool rollout for small-model training and artifact evaluation."""
+"""Shared actual-context finance tool rollout."""
 
 import hashlib
 import json
-from pathlib import Path
 
 from grpo_math import parse_calls
-from train_quantpilot_grpo import Environment
 
 
 def rollout(model, tokenizer, task, config, environment, temperature=1.0, rollout_id=None):
@@ -96,25 +94,3 @@ def rollout(model, tokenizer, task, config, environment, temperature=1.0, rollou
         "initial_state_sha256": initial_sha,
         "action_signature": json.dumps(actions, sort_keys=True, ensure_ascii=False),
     }
-
-
-class ToolTrainingEnvironment:
-    def __init__(self, config, directory):
-        self.environment = Environment(
-            Path(config["quantpilot"]).resolve(),
-            directory / "episodes",
-            Path(config["tasks"]).resolve(),
-            "train",
-        )
-        self.counter = 0
-
-    def sample(self, model, tokenizer, row, config):
-        rid = f"train-rollout-{self.counter:05d}"
-        self.counter += 1
-        result = rollout(model, tokenizer, row, config, self.environment, rollout_id=rid)
-        if not result["events"]:
-            raise ValueError("Initial training input exceeds context budget; no truncation")
-        return result
-
-    def close(self):
-        self.environment.close()

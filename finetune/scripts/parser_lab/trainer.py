@@ -11,14 +11,11 @@ from parser_lab.algorithms import (
     group_kind,
     loss_denominators,
     objective,
-    retain_group,
     soft_overlong,
     token_stats,
 )
-from parser_lab.data import digest, load_rows, preflight
-from parser_lab.environment import Contract, rollout
+from parser_lab.data import digest
 from parser_lab.protocol import VARIANTS
-from parser_lab.rewards import semantic_signature
 
 
 def train(config):
@@ -31,7 +28,8 @@ def train(config):
     from mlx_lm.tuner.utils import load_adapters
 
     cfg = {**config, **VARIANTS[config["variant"]]}
-    tools_mode = cfg.get("environment") in {"quantpilot_tools", "finance_quick", "finance_formal"}
+    if cfg.get("environment") not in {"finance_quick", "finance_formal"}:
+        raise ValueError("Finance 1.7B environments only")
     if any(
         cfg[k] < 1
         for k in ["batches", "policy_epochs", "prompts_per_batch", "max_turns", "max_new_tokens"]
@@ -63,12 +61,12 @@ def train(config):
     expected = json.loads((initial / "adapter_config.json").read_text())
     if Path(expected["model"]).resolve() != Path(cfg["model"]).resolve():
         raise ValueError("SFT adapter belongs to a different model")
-    data_path = Path(cfg["tasks"]) if tools_mode else Path(cfg["data"]) / "train.jsonl"
-    rows = json.loads(data_path.read_text()) if tools_mode else load_rows(data_path)
-    split = lambda r: r["split"] if tools_mode else r["_meta"]["split"]
+    data_path = Path(cfg["tasks"])
+    rows = json.loads(data_path.read_text())
+    split = lambda r: r["split"]
     if not rows or any(split(r) != "train" for r in rows):
         raise ValueError("Training accepts train split only")
-    if tools_mode and (
+    if True and (
         cfg.get("reward_mode", "semantic") != "semantic"
         or any(not r["id"].startswith("grpo-train-") for r in rows)
     ):
@@ -80,32 +78,24 @@ def train(config):
     model, tokenizer = load(cfg["model"])
     model.freeze()
     load_adapters(model, str(initial))
-    model.eval()  # Disable adapter dropout consistently in rollout and likelihood recompute.
-    if not tools_mode:
-        preflight(rows, tokenizer, cfg["max_seq_length"])
+    model.eval()
     grad_checkpoint(model.layers[0])
     reference = tree_map(lambda a: mx.array(a), model.trainable_parameters())
     mx.eval(reference)
     optimizer = optim.Adam(cfg["learning_rate"])
-    if tools_mode:
-        from agentic_benchmark import runtime_hashes
+    from agentic_benchmark import runtime_hashes
 
-        if cfg.get("environment") == "finance_formal":
-            from finance_formal_env import TrainingEnvironment
+    if cfg.get("environment") == "finance_formal":
+        from finance_formal_env import TrainingEnvironment
 
-            bridge = TrainingEnvironment(cfg, output)
-        elif cfg.get("environment") == "finance_quick":
-            from finance_quick_env import TrainingEnvironment
+        bridge = TrainingEnvironment(cfg, output)
+    elif cfg.get("environment") == "finance_quick":
+        from finance_quick_env import TrainingEnvironment
 
-            bridge = TrainingEnvironment(cfg, output)
-        else:
-            from agentic_tools import ToolTrainingEnvironment
-
-            bridge = ToolTrainingEnvironment(cfg, output)
-        source_hash = runtime_hashes(Path(cfg["quantpilot"]).resolve())
+        bridge = TrainingEnvironment(cfg, output)
     else:
-        bridge = Contract(cfg["quantpilot"])
-        source_hash = bridge.snapshot["sourceSha256"]
+        raise ValueError("Only finance environments are supported")
+    source_hash = runtime_hashes(Path(cfg["quantpilot"]).resolve())
     protocol = {
         **cfg,
         "data_sha256": digest(data_path),
@@ -114,27 +104,23 @@ def train(config):
         "variant_definition": VARIANTS[cfg["variant"]],
         "trainer_source_sha256": digest(__file__),
         "algorithm_source_sha256": digest(Path(__file__).with_name("algorithms.py")),
-        "reward_source_sha256": digest(Path(__file__).with_name("rewards.py")),
+        "reward_source_sha256": digest(Path(__file__).parents[1] / "finance_formal_env.py"),
         "notes": "Business adaptation of four DAPO mechanisms; fixed KL across variants, not original large-scale math recipe.",
     }
-    if tools_mode:
-        protocol["tool_rollout_source_sha256"] = digest(
-            Path(__file__).parents[1] / "agentic_tools.py"
-        )
-        if cfg.get("environment") in {"finance_quick", "finance_formal"}:
-            protocol["reward_source_sha256"] = digest(
-                Path(__file__).parents[1]
-                / (
-                    "finance_formal_env.py"
-                    if cfg["environment"] == "finance_formal"
-                    else "finance_quick_env.py"
-                )
+    protocol["tool_rollout_source_sha256"] = digest(Path(__file__).parents[1] / "agentic_tools.py")
+    if cfg.get("environment") in {"finance_quick", "finance_formal"}:
+        protocol["reward_source_sha256"] = digest(
+            Path(__file__).parents[1]
+            / (
+                "finance_formal_env.py"
+                if cfg["environment"] == "finance_formal"
+                else "finance_quick_env.py"
             )
-            protocol["snapshot_sha256"] = digest(cfg["snapshots"])
+        )
+        protocol["snapshot_sha256"] = digest(cfg["snapshots"])
     (output / "protocol.json").write_text(json.dumps(protocol, indent=2) + "\n")
-    history, updated, sampled_tokens = [], 0, 0
+    history, updated, sampled_tokens = ([], 0, 0)
 
-    # Always preserve sampled model outputs and token IDs; grader labels never enter feedback.
     def loss_fn(m, event, advantage, denominator):
         current, _ = token_stats(m, event["prompt"], event["tokens"])
         loss, _, _ = objective(
@@ -150,27 +136,23 @@ def train(config):
 
     value_grad = nn.value_and_grad(model, loss_fn)
     try:
-        pending, sampled_groups, batches, attempts = [], 0, 0, []
+        pending, sampled_groups, batches, attempts = ([], 0, 0, [])
         while (
             (cfg.get("budget_mode") == "samples" or batches < cfg["batches"])
             and sampled_groups < cfg["max_attempts"]
-            and sampled_tokens < cfg["max_sampled_tokens"]
+            and (sampled_tokens < cfg["max_sampled_tokens"])
         ):
             row = rows[sampled_groups % len(rows)]
             cfg["actor_version"] = f"{protocol['initial_adapter_sha256']}:update-{updated}"
             trajectories = []
             for _ in range(cfg["group_size"]):
-                trajectory = (
-                    bridge.sample(model, tokenizer, row, cfg)
-                    if tools_mode
-                    else rollout(model, tokenizer, row, cfg, bridge)
-                )
+                trajectory = bridge.sample(model, tokenizer, row, cfg)
                 if cfg.get("reward_mode") == "format_only":
                     trajectory["reward"] = float(trajectory["grade"]["format_valid"])
                 trajectories.append(trajectory)
                 sampled_tokens += trajectory["length"]
                 mx.clear_cache()
-            if tools_mode and len({t["initial_state_sha256"] for t in trajectories}) != 1:
+            if True and len({t["initial_state_sha256"] for t in trajectories}) != 1:
                 raise ValueError("Group members have different tool-environment starting states")
             kind = group_kind([t["correct"] for t in trajectories])
             rewards = [t["reward"] for t in trajectories]
@@ -191,7 +173,7 @@ def train(config):
                     json.dumps(
                         {
                             "group": sampled_groups,
-                            "query": row["user"] if tools_mode else row["_meta"]["query"],
+                            "query": row["user"],
                             "trajectories": trajectories,
                         },
                         ensure_ascii=False,
@@ -206,14 +188,9 @@ def train(config):
                 "reward_std": std,
                 "lengths": [t["length"] for t in trajectories],
                 "truncated": sum(t["truncated"] for t in trajectories),
-                "retained": (not cfg.get("dynamic_sampling", False) or std >= 1e-8)
-                if tools_mode
-                else retain_group(kind, cfg.get("dynamic_sampling", False)),
+                "retained": not cfg.get("dynamic_sampling", False) or std >= 1e-08,
             }
-            semantics = {
-                t["action_signature"] if tools_mode else semantic_signature(t["grade"]["payload"])
-                for t in trajectories
-            }
+            semantics = {t["action_signature"] for t in trajectories}
             attempt_record["semantic_unique_fraction"] = len(semantics) / len(trajectories)
             sampled_groups += 1
             attempts.append(attempt_record)
@@ -226,16 +203,14 @@ def train(config):
             at_budget = (
                 sampled_groups >= cfg["max_attempts"] or sampled_tokens >= cfg["max_sampled_tokens"]
             )
-            # Vanilla includes homogeneous groups in a batch (zero PG, still KL).
-            # Dynamic sampling refills until the same number of mixed prompt groups.
             if not pending or (
-                len(pending) < cfg["prompts_per_batch"] * cfg["group_size"] and not at_budget
+                len(pending) < cfg["prompts_per_batch"] * cfg["group_size"] and (not at_budget)
             ):
                 continue
             usable = [
                 t
                 for t in pending
-                if t["events"] and not (cfg.get("filter_truncated") and t["truncated"])
+                if t["events"] and (not (cfg.get("filter_truncated") and t["truncated"]))
             ]
             record = {
                 "batch": batches,
@@ -251,7 +226,7 @@ def train(config):
                 history.append(record)
                 (output / "metrics.json").write_text(json.dumps(history, indent=2) + "\n")
                 continue
-            entropy_values, numerical_drifts = [], []
+            entropy_values, numerical_drifts = ([], [])
             for t in usable:
                 for e in t["events"]:
                     e["old"], entropy = token_stats(model, e["prompt"], e["tokens"])
@@ -302,10 +277,8 @@ def train(config):
             denominators = loss_denominators(
                 [t["length"] for t in usable], cfg.get("token_level_loss", False)
             )
-            # Multiple epochs reuse FROZEN old logps; Clip-Higher can actually act
-            # after the first update, instead of being an always-ratio=1 no-op.
             for epoch in range(cfg["policy_epochs"]):
-                gradients, total_loss, kl_values, clips = None, 0.0, [], []
+                gradients, total_loss, kl_values, clips = (None, 0.0, [], [])
                 for t, denominator in zip(usable, denominators, strict=True):
                     for e in t["events"]:
                         current, _ = token_stats(model, e["prompt"], e["tokens"])
@@ -384,7 +357,7 @@ def train(config):
             "checkpoint_is_unchanged_sft": updated == 0,
             "attempted_groups": sampled_groups,
             "raw_trajectories": sampled_groups * cfg["group_size"],
-            "reward_varying_groups": sum(a["reward_std"] >= 1e-8 for a in attempts),
+            "reward_varying_groups": sum(a["reward_std"] >= 1e-08 for a in attempts),
             "batches": batches,
             "budget_mode": cfg.get("budget_mode", "batches"),
             "discarded_partial_trajectories": len(pending),
@@ -400,7 +373,7 @@ def train(config):
             "all_wrong_fraction": sum(a["kind"] == "all_wrong" for a in attempts) / len(attempts)
             if attempts
             else 0,
-            "zero_reward_variance_fraction": sum(a["reward_std"] < 1e-8 for a in attempts)
+            "zero_reward_variance_fraction": sum(a["reward_std"] < 1e-08 for a in attempts)
             / len(attempts)
             if attempts
             else 0,

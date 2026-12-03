@@ -294,6 +294,5 @@ def audit(tasks, captures):
             "Not a production Mission or unrestricted code-generation benchmark.",
             "Financial data is captured-current, not certified historical PIT.",
             "1500 actions arise from 150 complete ten-operation reference tasks; no repeated padding actions.",
-            "Historical 760 train / 84 valid page actions remain separate, not relabelled as 844 training rows.",
         ],
     }

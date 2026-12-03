@@ -1,6 +1,0 @@
-{
-  "initial_sft_sha256": "4543f01bed64ce853ebe7041ae179a03c7a27476730bf96a4ec042307c4ac902",
-  "grpo_adapter_sha256": "3ac1da26929a73c026e4e8a3ed6816a91892ffb7c161c3043387c2e4c7e544a6",
-  "path": "finetune/outputs/grpo/quantpilot-v1-smoke-02/step-0001",
-  "claim": "One verified gradient update; pipeline validation only, no effectiveness claim."
-}

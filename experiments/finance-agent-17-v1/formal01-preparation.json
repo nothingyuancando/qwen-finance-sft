@@ -64,8 +64,7 @@
       "Source-disjoint securities but shared financial tool and page compiler families.",
       "Not a production Mission or unrestricted code-generation benchmark.",
       "Financial data is captured-current, not certified historical PIT.",
-      "1500 actions arise from 150 complete ten-operation reference tasks; no repeated padding actions.",
-      "Historical 760 train / 84 valid page actions remain separate, not relabelled as 844 training rows."
+      "1500 actions arise from 150 complete ten-operation reference tasks; no repeated padding actions."
     ],
     "sft_actions": {
       "train": 1500,
@@ -125,7 +124,7 @@
   "implementation_sha256": {
     "finance_formal.py": "d36cf2f9a214a4b16df18fd1f594c4afd98ab0463bf8453215487e421706757c",
     "finance_formal_env.py": "a5e29f52cf09afb3ab806fb9791594432e73cc34459521cc11bed9570254be7b",
-    "finance_formal_data.py": "ed444259d184616cea31d25c4565ad2e97ebef689a7ea525d1a8041d63e6c3bd",
+    "finance_formal_data.py": "93e4a344a12fcfc9092e76b650aef8024b497006688688729e9b6e051f08a8f4",
     "finance_formal_bridge.mts": "44d88f210bbe9efbeb9f58e86e71c8d5b05687c504e231f02d2cdce8948fd85c"
   },
   "versions": {
@@ -137,5 +136,11 @@
   },
   "scope": "Two-security financial/market retrieval, deterministic calculation and constrained HTML/Next compilation; production QuantPilot API validator, custom context/execution loop. Not unrestricted TSX editing, production Mission integration, or historical PIT certification.",
   "formal_model_evaluations_completed": 0,
-  "measured_improvements": null
+  "measured_improvements": null,
+  "cleanup_migration": {
+    "previous_plan_sha256": "58409070a1e488a58014990d1449d0c1db47e0f804a20f825ce59c203a816ee4",
+    "data_files_unchanged": true,
+    "training_or_evaluation_started": false,
+    "reason": "Retired unrelated experiments; extracted shared finance-only utilities and preserved the 1.7B data and algorithm."
+  }
 }

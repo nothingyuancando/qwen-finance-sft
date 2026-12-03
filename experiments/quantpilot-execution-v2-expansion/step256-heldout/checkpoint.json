@@ -1,9 +1,0 @@
-{
-  "source_checkpoint": "outputs/adapters/qwen3-8b-quantpilot-execution-v2-expanded-512/0000256_adapters.safetensors",
-  "saved_microbatches": 256,
-  "optimizer_updates": 64,
-  "validation_loss": 0.005,
-  "adapter_sha256": "01d2d8a86ccb68dcbdf63baf0a77ca3d4e6dd180b8a04f89c817c8cff189b284",
-  "stop_signal": "SIGINT",
-  "note": "Pinned last inspected validated checkpoint; unsaved later training steps are not included."
-}

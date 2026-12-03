@@ -1,8 +1,0 @@
-{
-  "success": true,
-  "peak_mlx_gb": 7.383484128,
-  "elapsed_seconds": 56.52682970800015,
-  "microbatches": 4,
-  "optimizer_updates": 1,
-  "scope": "capacity smoke, not full-run stability or quality"
-}

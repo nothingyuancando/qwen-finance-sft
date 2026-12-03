@@ -1,4 +1,5 @@
 """Small GRPO primitives, shared by the native MLX trainer and correctness tests."""
+
 import json
 import math
 import re
@@ -31,10 +32,11 @@ def parse_calls(text):
 def completion_logps(model, prompt, completion):
     """Only assistant token log probabilities; prompts/tool observations are excluded."""
     import mlx.core as mx
+
     if not prompt or not completion:
         raise ValueError("Empty prompt/completion")
     tokens = mx.array([prompt + completion])
-    logits = model(tokens[:, :-1])[0, len(prompt) - 1:, :].astype(mx.float32)
+    logits = model(tokens[:, :-1])[0, len(prompt) - 1 :, :].astype(mx.float32)
     targets = mx.array(completion)[:, None]
     selected = mx.take_along_axis(logits, targets, axis=-1).squeeze(-1)
     return selected - mx.logsumexp(logits, axis=-1)
@@ -42,6 +44,7 @@ def completion_logps(model, prompt, completion):
 
 def token_objective(current, old, reference, advantage, clip, beta):
     import mlx.core as mx
+
     ratio = mx.exp(current - mx.stop_gradient(old))
     surrogate = mx.minimum(ratio * advantage, mx.clip(ratio, 1 - clip, 1 + clip) * advantage)
     delta = mx.stop_gradient(reference) - current

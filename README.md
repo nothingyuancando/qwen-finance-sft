@@ -1,61 +1,37 @@
 # QuantPilot 1.7B 金融 Agent 后训练
 
-当前主线：使用**同一份 Qwen3-1.7B 4-bit + LoRA**，完成金融需求解析、数据接口选择、参数填写、计算与证据整理、页面交付及错误恢复，通过 SFT 与执行奖励 GRPO / DAPO 机制实验改善完整任务表现。
+本仓库仅保留 Qwen3-1.7B 4-bit + LoRA 主线，覆盖金融接口查询、指标计算、对比、页面交付与错误恢复。模型负责工具决策，程序负责确定性计算和独立验收；页面使用受约束的 HTML/Next 编译工具。
 
-**[完整规划：数据采集、训练设计、奖励、实验与评测](docs/quantpilot-1p7b-end-to-end-plan.md)**
+## 当前数据与状态
 
-规划v1.1进一步定义了多轮实际上下文的Tensor与损失协议、三组奖励系数、固定原始组数的动态采样、Base对照和训练退出门槛。[机器可读协议草案](experiments/finance-agent-17-v1/protocol-draft.yaml)尚未冻结，不是可直接运行的训练配置或已通过检查的结果。
+- 已采集 128 份真实财报/行情响应，保留原始响应、来源及哈希。
+- 已构建 150 项训练、40 项开发、100 项留出任务；留出中含 25 项错误恢复。
+- 已实际执行参考轨迹并导出 1,500 条训练动作、400 条验证动作。
+- 正式 SFT、GRPO/DAPO 与留出评测尚待运行，不预填提升数字。
+- 1.7B 快速实验保留为独立历史：8 题 Base 4/8、SFT 8/8，短程 RL 未超过 SFT；不外推到正式任务。
 
-可运行的[1.7B快速实验](docs/finance-17-quick-experiment.md)提供行情快照、四类指标、模板HTML交付及五组／单项对照命令。[首轮实测](docs/finance-17-quick03-results.md)已完成：8项小规模任务中Base为4/8、SFT为8/8；GRPO和DAPO各实际更新2次，但未超过SFT。该结果不等于规划v1.1的正式金融全流程验收。
+## 使用
 
-[正式 1.7B 实验与执行命令](docs/finance-17-formal-experiment.md)现已提供：128 份真实财报/行情快照，150 项训练、40 项开发、100 项留出任务（含 25 项错误恢复），经执行校验导出 1,500 条训练动作及 400 条验证动作；提供五组对照、单项机制和奖励系数消融、多 seed、Next 构建及逐题成本比较。**正式训练及模型提升尚未实测**；400 条 RL 轨迹/条件、375 次 SFT 更新均是待执行预算。环境使用生产 API 校验器及新增的受约束计算/页面编译工具，不等于完整生产 Mission 或任意源码编辑。
-
-## 业务闭环
-
-```text
-用户请求 → 1.7B规划 → 查询数据与计算 → 验证并冻结金融结果
-        → 同一1.7B生成页面 → 平台验收 → 同一1.7B有界修复 → 交付
+```bash
+cd finetune
+uv sync --frozen
+env -u VIRTUAL_ENV uv run python scripts/parser_lab_cli.py download --model 1.7b
+# 首次准备数据需要先在 QuantPilot 启动 npm run dev:market
+env -u VIRTUAL_ENV uv run python scripts/finance_formal.py prepare
+env -u VIRTUAL_ENV uv run python scripts/finance_formal.py evaluate --names base
+env -u VIRTUAL_ENV uv run python scripts/finance_formal.py train --names sft
+env -u VIRTUAL_ENV uv run python scripts/finance_formal.py evaluate --names sft
 ```
 
-模型负责决策与工具调用；程序负责接口请求、确定性计算、模板编译与独立验收。阶段权限保持隔离，Writer 不直接改写冻结金融数据，线上不使用隐藏的大模型兜底。
+正式训练采用冻结的量化底座、最后 8 层 rank-8 LoRA，有效 batch=4，SFT 预算 375 次更新。RL 每条件上限 100 组×4 条轨迹，最多 100 次更新；实际数量以日志为准。多轮损失只覆盖模型生成内容，使用采样时实际上下文。
 
-奖励以**正确完成任务为首要目标，在完成基础上减少模型错误与无效重试**。空提交、少做任务、编造数据或只让页面构建通过，均不能获得完整成功奖励。
+## 文档
 
-## 当前状态
+- [正式实验及完整命令](docs/finance-17-formal-experiment.md)
+- [端到端规划及多轮优化协议](docs/quantpilot-1p7b-end-to-end-plan.md)
+- [1.7B 快速实验](docs/finance-17-quick-experiment.md)
+- [快速实验实测结果](docs/finance-17-quick03-results.md)
+- [固定模型版本](experiments/parser-lab-v1/models.json)
+- [正式数据准备审计](experiments/finance-agent-17-v1/formal01-preparation.json)
 
-正式金融任务与参考动作已准备并通过执行校验；全范围 1.7B 训练、正式验收和完整产品集成尚未完成。短程快版成绩与资源单独报告，不外推为完整任务或生产指标。
-
-已有基础包括：
-
-- QuantPilot 真实金融 API 工具、时间合同、页面工具和产物验收代码。
-- 历史页面 SFT：760 条训练动作、84 条验证动作，需重新审计后再选用。
-- 独立的需求解析实验代码与数据，以及真实工具 GRPO 的局部实现。
-- 页面局部评测入口：50项合成任务，含25项预置错误恢复；不代表金融全流程验收。
-
-规划中的首版目标为200项训练、40项开发、100项最终验收任务，先用约30项任务验证采集、奖励和参考执行可行性。上述目标不是已经采集完成的数量。
-
-## 实验顺序
-
-1. 明确金融任务、数据／计算／页面合同与阶段工具权限。
-2. 采集真实接口响应并冻结快照，记录来源、时点、单位和质量信息。
-3. 真实执行并验证参考轨迹，按完整任务和来源组划分数据，再导出 SFT 动作。
-4. 做1.7B容量检查、短程及正式 SFT，先验证实际业务能力。
-5. 比较完成奖励与失败惩罚，再比较 GRPO 和 DAPO 单项及组合。
-6. 冻结候选，在完整任务上测首次／最终成功、错误恢复、数值证据与调用成本。
-7. 通过 QuantPilot 真实引擎验证模型路由、权限、交付和修复。
-
-算法对照固定采样条数及每条运行上限，并报告实际Token、更新数和耗时；不能把相同上限称为相同实际计算量。DAPO部分属于机制的业务适配，不称为原始数学大规模训练配方的原样复现。
-
-## 文档与历史资产
-
-| 入口 | 用途 |
-|---|---|
-| [端到端主线规划](docs/quantpilot-1p7b-end-to-end-plan.md) | 当前实施依据，含阶段交付物与进入条件 |
-| [固定模型版本](experiments/parser-lab-v1/models.json) | 主线仅选择其中的1.7B版本 |
-| [需求解析实验指南](docs/parser-lab.md) | 历史独立子任务，非端到端训练命令 |
-| [页面局部评测](docs/agentic-benchmark.md) | 页面工具诊断，非完整金融任务验收 |
-| [历史8B项目概览](docs/historical-project-overview.md) | 保留旧任务、权重和结果说明 |
-| [历史工具SFT报告](docs/execution-v3p1-evaluation.md) | 开发回归结果，不归到新1.7B模型 |
-| [历史工具GRPO](docs/quantpilot-grpo.md) | 局部实现及未见提升的结果记录 |
-
-原始数据、完整轨迹、模型权重、运行日志和凭据保存在忽略目录；Git中保留代码、配置、来源说明及经过检查的小体积摘要。完整新主线命令将在对应入口实现并验证后提供，历史命令不作为新主线实验完成的证据。
+原始数据、完整轨迹、权重及日志不纳入 Git。完整生产 Mission 集成和任意源码编辑不属于当前已验证范围。
