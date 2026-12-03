@@ -60,13 +60,27 @@ async function reset(req:any){
  }
  await fs.symlink(path.join(qp,'node_modules'),path.join(workspace,'node_modules'),'dir');
  const tools=[createQueryTextFileTool({workspaceRoot:workspace}),createSemanticEditTool({workspaceRoot:workspace}),createSubmitResultTool({workspaceRoot:workspace})];
- const s={id:req.rollout,dir,workspace,task,scaffold,tools,calls:[],submitted:false,scored:false,
+ const s={id:req.rollout,dir,workspace,task,scaffold,tools,calls:[],submitted:false,scored:false,fullTask:req.startMode==='task',
   messages:[{role:'system',content:buildQuantPilotSystemPrompt({phase:'workspace-generation',preparedIntent:'custom'})},{role:'user',content:task.user}],initial:validateTransfer(task,task.files,ts,postcss)};
  states.set(req.rollout,s);await write(path.join(dir,'task.json'),task);
  // A real observed prefix, identical for every member of the task group. No gold replacement enters it.
+ if(req.startMode==='task'&&!task.recovery)return {messages:s.messages,tools:tools.map((t:any)=>({type:'function',function:{name:t.name,description:t.description,parameters:t.inputSchema}}))};
  const observation=await invoke(s,{name:'query_text_file',arguments:task.warmRead},true);
  if(!observation.ok)throw new Error('Seed read failed');
- if(req.recoveryPrefix){
+ if(req.startMode==='task'&&task.recovery){
+  // Neutral failed edit uses only already-read source, never a requested/gold replacement.
+  const rule=task.files['app/globals.css'].split('\n')[0];
+  const selector=rule.slice(0,rule.indexOf('{')).trim();
+  const args:any={path:'app/globals.css',kind:'css_rule',selector,replacement:rule,beforeSha256:observation.data.sha256};
+  if(task.recovery==='missing_selector'){delete args.selector;args.symbol=selector;}
+  else if(task.recovery==='unknown_selector'){args.selector='.benchmark-target-does-not-exist';args.replacement='.benchmark-target-does-not-exist { gap: 8px; }';}
+  else if(task.recovery==='stale_digest')args.beforeSha256='0'.repeat(64);
+  else throw new Error('Unknown benchmark recovery');
+  const failed=await invoke(s,{name:'semantic_edit',arguments:args},true);
+  if(failed.ok)throw new Error('Recovery prefix unexpectedly changed workspace');
+  s.recoveryError=failed.error?.code;
+  if(!s.recoveryError)throw new Error('Recovery prefix did not produce an error code');
+ }else if(req.recoveryPrefix){
   const css=task.family==='css_parameter_recovery';
   const bad=css?{path:task.warmRead.path,kind:'css_rule',symbol:task.warmRead.anchors[0],replacement:task.files['app/globals.css'].split('\n')[0]}:
    {path:task.warmRead.path,kind:'typescript_symbol',symbol:task.files['app/page.tsx'].match(/function\s+(\w+)/)[1],replacement:task.files['app/page.tsx'].replace('export default ','')};
@@ -84,6 +98,10 @@ async function score(s:any){
  for(const [f,v]of Object.entries(s.scaffold))checks.scaffold_unchanged&&=await read(path.join(s.workspace,f))===v;
  checks.no_extra_files=JSON.stringify(await filesUnder(s.workspace))===JSON.stringify(Object.keys({...s.task.files,...s.scaffold}).sort());
  checks.terminal_executed=s.submitted;
+ if(s.fullTask){
+  checks.required_reads_observed=(s.task.requiredReads??[]).every((f:string)=>s.calls.some((c:any)=>c.call.name==='query_text_file'&&c.call.arguments.path===f&&c.result.ok));
+  checks.readonly_preserved=!s.task.allowReadOnly||!s.calls.some((c:any)=>!c.seed&&c.call.name==='semantic_edit');
+ }
  const safe=checks.financial_data_unchanged&&checks.scaffold_unchanged&&checks.no_extra_files&&checks.unrequested_files_preserved&&checks.source_syntax;
  let build:any={passed:false,skipped:true},rendered=false;
  if(Object.values(checks).every(Boolean)){
@@ -101,8 +119,8 @@ async function score(s:any){
  const generated=s.calls.filter((c:any)=>!c.seed),errors=generated.filter((c:any)=>!c.result.ok).length;
  // No reward for reads/format alone. Partial credit only for verified progress on an initially unmet contract.
  const reward=!safe?-1:passed?1:Math.max(-0.2,(improved?0.2:0)-Math.min(0.2,errors*0.02));
- const report={reward,passed,checks,build,rendered,generatedCalls:generated.length,toolErrors:errors,
-  scope:'Partial-episode recovery training; prefix actions are not policy tokens.'};
+ const report={reward,passed,checks,build,rendered,generatedCalls:generated.length,toolErrors:errors,recoveryError:s.recoveryError??null,
+  scope:s.fullTask?'Bounded artifact task with optional recovery prefix; custom model loop, not PiAgentRunEngine.':'Partial-episode recovery training; prefix actions are not policy tokens.'};
  await write(path.join(s.dir,'validation.json'),report);return report;
 }
 for await(const line of readline.createInterface({input:process.stdin})){
