@@ -40,6 +40,7 @@ def main():
     if base["mode"] != "base" or adapter["mode"] != "adapter":
         raise ValueError("Expected base vs adapter modes")
     if (inputs_before != inputs_after or set(before) != set(after)
+            or provenance_before.get('baseModel') != provenance_after.get('baseModel')
             or provenance_before["sourceHashes"] != provenance_after["sourceHashes"]
             or provenance_before["taskManifestSha256"] != provenance_after["taskManifestSha256"]):
         raise ValueError("Inputs, task manifest or implementation changed; rerun a paired baseline")

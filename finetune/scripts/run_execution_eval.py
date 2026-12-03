@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 import signal
 import statistics
 import subprocess
@@ -47,9 +48,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quantpilot", required=True, type=Path)
     parser.add_argument("--adapter", required=True, type=Path)
+    parser.add_argument("--model", default="models/Qwen3-8B-4bit")
     parser.add_argument("--suite", choices=["regression", "transfer"], default="regression")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--manifest", type=Path, help="Explicit frozen task manifest; uses manifest runner")
+    parser.add_argument("--reuse-base", type=Path, help="Copy a complete paired baseline; comparison still checks identical inputs/runtime")
     args = parser.parse_args()
+    if args.model != "models/Qwen3-8B-4bit" and not args.manifest:
+        raise ValueError('Small models require the explicit manifest runner; legacy runners pin 8B')
     qp, adapter, output = args.quantpilot.resolve(), args.adapter.resolve(), args.output.resolve()
     verify_runtime(qp)
     for name in ["adapter_config.json", "adapters.safetensors"]:
@@ -63,7 +69,7 @@ def main():
         raise ValueError("Port 18089 already serves a model; stop that server first. No unrelated process will be killed.")
     output.mkdir(parents=True, exist_ok=False)
     server_command = [str(Path(sys.executable).parent / "mlx_lm.server"),
-                      "--model", "models/Qwen3-8B-4bit", "--adapter-path", str(adapter),
+                      "--model", args.model, "--adapter-path", str(adapter),
                       "--host", "127.0.0.1", "--port", "18089", "--chat-template-args", '{"enable_thinking":false}']
     started = time.monotonic()
     with (output / "server.log").open("w") as log:
@@ -81,11 +87,19 @@ def main():
                     if time.monotonic() > deadline:
                         raise TimeoutError("Model server startup timeout")
                     time.sleep(0.5)
-            suite = "run_transfer_eval.mts" if args.suite == "transfer" else "collect_execution_v2.mts"
+            suite = ("run_manifest_eval.mts" if args.manifest else
+                     "run_transfer_eval.mts" if args.suite == "transfer" else "collect_execution_v2.mts")
             for mode in ["base", "adapter"]:
+                if mode == "base" and args.reuse_base:
+                    assert_no_transport_failure(args.reuse_base)
+                    shutil.copytree(args.reuse_base, output / 'base', symlinks=True)
+                    continue
                 command = ["node", "--import", "tsx", str(ROOT / "finetune/scripts" / suite),
                            str(qp), str(output / mode), mode]
-                if args.suite == "regression":
+                if args.manifest:
+                    command.append(str(args.manifest.resolve()))
+                    command.append(args.model)
+                elif args.suite == "regression":
                     command.append("holdout")
                 subprocess.run(command, cwd=qp, check=True)
                 assert_no_transport_failure(output / mode)

@@ -1,0 +1,60 @@
+{
+  "0.6b": {
+    "repository": "mlx-community/Qwen3-0.6B-4bit",
+    "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+    "num_layers": 28,
+    "splits": {
+      "train": {
+        "rows": 1776,
+        "min_tokens": 1413,
+        "max_tokens": 1708,
+        "sha256": "58742c22ecf10ae69bcce59ebad0af3ea51036a121c74fa275fe31342eacf2f1"
+      },
+      "valid": {
+        "rows": 408,
+        "min_tokens": 1411,
+        "max_tokens": 1703,
+        "sha256": "c70753272e1f09f4e78991e7e2caa38084fe824b2a5098008991c5f33e0436f1"
+      },
+      "acceptance": {
+        "rows": 50,
+        "min_tokens": 1417,
+        "max_tokens": 1711,
+        "sha256": "d1c6718e64adffddc6292f9d7eb29245c7fab236f70dd0d1a22f8e7fd7a8d3b9"
+      }
+    },
+    "weights_loaded": false,
+    "sft_inference_prefix_verified": true,
+    "enable_thinking": false,
+    "max_seq_length": 2048
+  },
+  "1.7b": {
+    "repository": "mlx-community/Qwen3-1.7B-4bit",
+    "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+    "num_layers": 28,
+    "splits": {
+      "train": {
+        "rows": 1776,
+        "min_tokens": 1413,
+        "max_tokens": 1708,
+        "sha256": "58742c22ecf10ae69bcce59ebad0af3ea51036a121c74fa275fe31342eacf2f1"
+      },
+      "valid": {
+        "rows": 408,
+        "min_tokens": 1411,
+        "max_tokens": 1703,
+        "sha256": "c70753272e1f09f4e78991e7e2caa38084fe824b2a5098008991c5f33e0436f1"
+      },
+      "acceptance": {
+        "rows": 50,
+        "min_tokens": 1417,
+        "max_tokens": 1711,
+        "sha256": "d1c6718e64adffddc6292f9d7eb29245c7fab236f70dd0d1a22f8e7fd7a8d3b9"
+      }
+    },
+    "weights_loaded": false,
+    "sft_inference_prefix_verified": true,
+    "enable_thinking": false,
+    "max_seq_length": 2048
+  }
+}

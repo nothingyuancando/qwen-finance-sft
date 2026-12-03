@@ -1,0 +1,1270 @@
+{
+  "mode": "teacher",
+  "version": "execution-v3",
+  "scope": "Independent synthetic v3 training instances; no benchmark examples included. Real production tools and Next build; bounded contracts, not live finance or product Mission acceptance.",
+  "n": 36,
+  "passed": 36,
+  "failureRate": 0,
+  "results": [
+    {
+      "id": "exec-v3-train-audit-0",
+      "kind": "case_0",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.29349483299999996,
+        "total_seconds": 4.774088666
+      },
+      "usage": {
+        "inputTokens": 18108,
+        "outputTokens": 803,
+        "totalTokens": 18911,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18108,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-1",
+      "kind": "case_1",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06520358399999987,
+        "total_seconds": 4.096842458999999
+      },
+      "usage": {
+        "inputTokens": 17396,
+        "outputTokens": 577,
+        "totalTokens": 17973,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17396,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-2",
+      "kind": "case_2",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06744874999999956,
+        "total_seconds": 4.062354541
+      },
+      "usage": {
+        "inputTokens": 18169,
+        "outputTokens": 810,
+        "totalTokens": 18979,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18169,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-3",
+      "kind": "case_3",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06471599999999852,
+        "total_seconds": 4.065282750000001
+      },
+      "usage": {
+        "inputTokens": 18086,
+        "outputTokens": 582,
+        "totalTokens": 18668,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18086,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-4",
+      "kind": "case_4",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06533500000000277,
+        "total_seconds": 4.090763875
+      },
+      "usage": {
+        "inputTokens": 17408,
+        "outputTokens": 545,
+        "totalTokens": 17953,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17408,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-5",
+      "kind": "case_5",
+      "split": "train",
+      "sftRows": 5,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 5,
+      "timing": {
+        "engine_seconds": 0.11770529199999874,
+        "total_seconds": 4.153543792000001
+      },
+      "usage": {
+        "inputTokens": 34577,
+        "outputTokens": 1237,
+        "totalTokens": 35814,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 34577,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-6",
+      "kind": "case_0",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06268887499999982,
+        "total_seconds": 4.1106912499999995
+      },
+      "usage": {
+        "inputTokens": 18090,
+        "outputTokens": 797,
+        "totalTokens": 18887,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18090,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-7",
+      "kind": "case_1",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.0707022079999988,
+        "total_seconds": 4.137721000000002
+      },
+      "usage": {
+        "inputTokens": 17396,
+        "outputTokens": 577,
+        "totalTokens": 17973,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17396,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-8",
+      "kind": "case_2",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06833887500000128,
+        "total_seconds": 4.132489167
+      },
+      "usage": {
+        "inputTokens": 18151,
+        "outputTokens": 804,
+        "totalTokens": 18955,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18151,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-9",
+      "kind": "case_3",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06300070899999992,
+        "total_seconds": 4.181213334
+      },
+      "usage": {
+        "inputTokens": 18074,
+        "outputTokens": 582,
+        "totalTokens": 18656,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18074,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-10",
+      "kind": "case_4",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06719808299999568,
+        "total_seconds": 4.189230292
+      },
+      "usage": {
+        "inputTokens": 17408,
+        "outputTokens": 545,
+        "totalTokens": 17953,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17408,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-11",
+      "kind": "case_5",
+      "split": "train",
+      "sftRows": 5,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 5,
+      "timing": {
+        "engine_seconds": 0.10292570799999522,
+        "total_seconds": 4.176553999999997
+      },
+      "usage": {
+        "inputTokens": 34541,
+        "outputTokens": 1231,
+        "totalTokens": 35772,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 34541,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-12",
+      "kind": "case_0",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.05591020800000115,
+        "total_seconds": 4.120057208000006
+      },
+      "usage": {
+        "inputTokens": 18126,
+        "outputTokens": 803,
+        "totalTokens": 18929,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18126,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-13",
+      "kind": "case_1",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.0698842500000028,
+        "total_seconds": 4.1409741250000005
+      },
+      "usage": {
+        "inputTokens": 17414,
+        "outputTokens": 577,
+        "totalTokens": 17991,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17414,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-14",
+      "kind": "case_2",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06417599999999947,
+        "total_seconds": 4.137648417000004
+      },
+      "usage": {
+        "inputTokens": 18187,
+        "outputTokens": 810,
+        "totalTokens": 18997,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18187,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-15",
+      "kind": "case_3",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06288654200000018,
+        "total_seconds": 4.149761250000004
+      },
+      "usage": {
+        "inputTokens": 18104,
+        "outputTokens": 582,
+        "totalTokens": 18686,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18104,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-16",
+      "kind": "case_4",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.058075709000011556,
+        "total_seconds": 4.140204000000012
+      },
+      "usage": {
+        "inputTokens": 17426,
+        "outputTokens": 545,
+        "totalTokens": 17971,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17426,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-17",
+      "kind": "case_5",
+      "split": "train",
+      "sftRows": 5,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 5,
+      "timing": {
+        "engine_seconds": 0.10624437499999476,
+        "total_seconds": 4.1810252080000065
+      },
+      "usage": {
+        "inputTokens": 34607,
+        "outputTokens": 1237,
+        "totalTokens": 35844,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 34607,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-18",
+      "kind": "case_0",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.060573541999998266,
+        "total_seconds": 4.152487249999991
+      },
+      "usage": {
+        "inputTokens": 18081,
+        "outputTokens": 797,
+        "totalTokens": 18878,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18081,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-19",
+      "kind": "case_1",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.0704817919999914,
+        "total_seconds": 4.170594333000001
+      },
+      "usage": {
+        "inputTokens": 17387,
+        "outputTokens": 577,
+        "totalTokens": 17964,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17387,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-20",
+      "kind": "case_2",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06352170800000022,
+        "total_seconds": 4.139077000000005
+      },
+      "usage": {
+        "inputTokens": 18142,
+        "outputTokens": 804,
+        "totalTokens": 18946,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18142,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-21",
+      "kind": "case_3",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.0605454999999929,
+        "total_seconds": 4.137398749999993
+      },
+      "usage": {
+        "inputTokens": 18065,
+        "outputTokens": 582,
+        "totalTokens": 18647,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18065,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-22",
+      "kind": "case_4",
+      "split": "train",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06746491699999024,
+        "total_seconds": 4.129417958999999
+      },
+      "usage": {
+        "inputTokens": 17399,
+        "outputTokens": 545,
+        "totalTokens": 17944,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17399,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-train-audit-23",
+      "kind": "case_5",
+      "split": "train",
+      "sftRows": 5,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 5,
+      "timing": {
+        "engine_seconds": 0.09633870799999568,
+        "total_seconds": 4.298310375000001
+      },
+      "usage": {
+        "inputTokens": 34526,
+        "outputTokens": 1231,
+        "totalTokens": 35757,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 34526,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-0",
+      "kind": "case_0",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.054385874999992666,
+        "total_seconds": 4.140992209000004
+      },
+      "usage": {
+        "inputTokens": 18291,
+        "outputTokens": 846,
+        "totalTokens": 19137,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18291,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-1",
+      "kind": "case_1",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.059034290999989025,
+        "total_seconds": 4.142517332999996
+      },
+      "usage": {
+        "inputTokens": 17495,
+        "outputTokens": 591,
+        "totalTokens": 18086,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17495,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-2",
+      "kind": "case_2",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.05872120800000266,
+        "total_seconds": 4.177381375000012
+      },
+      "usage": {
+        "inputTokens": 18352,
+        "outputTokens": 853,
+        "totalTokens": 19205,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18352,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-3",
+      "kind": "case_3",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.05861129200000141,
+        "total_seconds": 4.1646371250000085
+      },
+      "usage": {
+        "inputTokens": 18226,
+        "outputTokens": 582,
+        "totalTokens": 18808,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18226,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-4",
+      "kind": "case_4",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.05971662500000093,
+        "total_seconds": 4.126755834000011
+      },
+      "usage": {
+        "inputTokens": 17492,
+        "outputTokens": 545,
+        "totalTokens": 18037,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17492,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-5",
+      "kind": "case_5",
+      "split": "valid",
+      "sftRows": 5,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 5,
+      "timing": {
+        "engine_seconds": 0.09641541700001108,
+        "total_seconds": 4.203581792000012
+      },
+      "usage": {
+        "inputTokens": 34985,
+        "outputTokens": 1294,
+        "totalTokens": 36279,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 34985,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-6",
+      "kind": "case_0",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.05903812499999185,
+        "total_seconds": 4.136207125000001
+      },
+      "usage": {
+        "inputTokens": 18291,
+        "outputTokens": 846,
+        "totalTokens": 19137,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18291,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-7",
+      "kind": "case_1",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06088620800001081,
+        "total_seconds": 4.161264791000009
+      },
+      "usage": {
+        "inputTokens": 17495,
+        "outputTokens": 591,
+        "totalTokens": 18086,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17495,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-8",
+      "kind": "case_2",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.06002229200000875,
+        "total_seconds": 4.1365907080000035
+      },
+      "usage": {
+        "inputTokens": 18352,
+        "outputTokens": 853,
+        "totalTokens": 19205,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18352,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-9",
+      "kind": "case_3",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.0583361670000013,
+        "total_seconds": 4.16109387500002
+      },
+      "usage": {
+        "inputTokens": 18226,
+        "outputTokens": 582,
+        "totalTokens": 18808,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 18226,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-10",
+      "kind": "case_4",
+      "split": "valid",
+      "sftRows": 3,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 3,
+      "timing": {
+        "engine_seconds": 0.07083420799998566,
+        "total_seconds": 4.170582792000001
+      },
+      "usage": {
+        "inputTokens": 17492,
+        "outputTokens": 545,
+        "totalTokens": 18037,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 17492,
+        "usageSource": "estimated"
+      }
+    },
+    {
+      "id": "exec-v3-valid-audit-11",
+      "kind": "case_5",
+      "split": "valid",
+      "sftRows": 5,
+      "passed": true,
+      "checks": {
+        "declaration_recovery_observed": true,
+        "source_syntax": true,
+        "requested_source_contract": true,
+        "css_contract": true,
+        "unrequested_files_preserved": true,
+        "engine_completed": true,
+        "terminal_executed": true,
+        "required_reads_observed": true,
+        "no_unnecessary_writes": true,
+        "financial_data_unchanged": true,
+        "harness_config_unchanged": true
+      },
+      "buildPassed": true,
+      "rendered": true,
+      "turns": 5,
+      "timing": {
+        "engine_seconds": 0.10487937500001862,
+        "total_seconds": 4.185109209000016
+      },
+      "usage": {
+        "inputTokens": 34985,
+        "outputTokens": 1294,
+        "totalTokens": 36279,
+        "cachedInputTokens": 0,
+        "cacheMissInputTokens": 34985,
+        "usageSource": "estimated"
+      }
+    }
+  ]
+}

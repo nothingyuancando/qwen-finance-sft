@@ -1,0 +1,12 @@
+{
+  "0.6b": {
+    "repository": "mlx-community/Qwen3-0.6B-4bit",
+    "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+    "local_path": "models/Qwen3-0.6B-4bit"
+  },
+  "1.7b": {
+    "repository": "mlx-community/Qwen3-1.7B-4bit",
+    "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+    "local_path": "models/Qwen3-1.7B-4bit"
+  }
+}
