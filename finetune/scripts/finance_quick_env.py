@@ -114,6 +114,67 @@ def extra_tools():
     ]
 
 
+def close_observation(result, snapshot, source_id, snapshot_sha):
+    """Explicit task-specific projection; preserve prices, provenance and quality metadata."""
+    payload = snapshot["payload"]
+    quality = {}
+
+    def visit(value, path="$"):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                at = path + "." + key
+                if key in {
+                    "warnings",
+                    "issues",
+                    "limitations",
+                    "missing_fields",
+                    "data_quality",
+                    "stale",
+                }:
+                    quality[at] = item
+                else:
+                    visit(item, at)
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                visit(item, f"{path}[{i}]")
+
+    visit(payload)
+    omitted = sorted({k for b in payload["bars"] for k in b if k not in {"date", "close"}})
+    visible = {
+        k: payload[k]
+        for k in [
+            "symbol",
+            "name",
+            "market",
+            "source",
+            "currency",
+            "timezone",
+            "period",
+            "adjustment",
+            "as_of",
+            "fetched_at",
+        ]
+        if k in payload
+    }
+    visible["bars"] = [{"date": b["date"], "close": b["close"]} for b in payload["bars"]]
+    return {
+        "ok": True,
+        "data": {
+            **result["data"],
+            "source_id": source_id,
+            "market_data": visible,
+            "quality_metadata": quality,
+            "projection": {
+                "kind": "close_only_v1",
+                "omitted_bar_fields": omitted,
+                "omitted_payload_fields": sorted(set(payload) - set(visible) - {"data_quality"}),
+                "full_snapshot_sha256": snapshot_sha,
+                "full_production_result_in_trace": True,
+            },
+        },
+    }
+
+
 class ApiBridge:
     def __init__(self, quantpilot):
         self.process = subprocess.Popen(
@@ -264,6 +325,7 @@ class FinanceEnvironment:
 
     def _invoke(self, s, call, seed=False):
         name, args = call["name"], call["arguments"]
+        raw_result = None
         try:
             tool = next((t for t in self.tools if t["function"]["name"] == name), None)
             if tool is None:
@@ -280,10 +342,11 @@ class FinanceEnvironment:
                             json.dumps(snap["payload"], sort_keys=True).encode()
                         ).hexdigest()[:12]
                     )
-                    result["data"]["source_id"] = sid
+                    raw_result = copy.deepcopy(result)
                     s["sources"][sid] = snap
                     save(s["path"] / "snapshot.json", snap["payload"])
                     s["snapshot_sha"] = digest(s["path"] / "snapshot.json")
+                    result = close_observation(result, snap, sid, s["snapshot_sha"])
             else:
                 jsonschema.validate(args, tool["function"]["parameters"])
                 if name == "calculate_metric":
@@ -351,7 +414,14 @@ class FinanceEnvironment:
                 "error": {"code": "INVALID_FINANCE_ACTION", "message": str(e).split("\n")[0][:350]},
             }
         cid = f"call-{len(s['calls'])}"
-        s["calls"].append({"call": call, "result": result, "seed": seed})
+        s["calls"].append(
+            {
+                "call": call,
+                "result": result,
+                "seed": seed,
+                **({"raw_result": raw_result} if raw_result is not None else {}),
+            }
+        )
         s["messages"] += [
             {
                 "role": "assistant",

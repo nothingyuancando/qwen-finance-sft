@@ -219,3 +219,54 @@ def test_preflight_checks_service_identity(monkeypatch):
         lambda *a, **k: response({"status": "ok", "service": "quantpilot-market-data"}),
     )
     quick.check_market_service()
+
+
+def test_close_projection_keeps_all_prices_and_quality_but_not_verbose_metadata():
+    from finance_quick_env import close_observation
+
+    ss = snapshots()["600519"]
+    ss["payload"]["metadata"] = {
+        "provider_trace": "x" * 20000,
+        "warnings": ["source coverage is limited"],
+    }
+    for bar in ss["payload"]["bars"]:
+        bar["metadata"] = {"vendor_debug": "y" * 1000}
+    production = {
+        "ok": True,
+        "data": {"receipt": {"responseSha256": "a" * 64}, "assessment": {"usable": True}},
+        "content": json.dumps(ss["payload"]),
+    }
+    view = close_observation(production, ss, "source:test", "b" * 64)
+    assert len(json.dumps(view)) < 3000
+    assert view["data"]["market_data"]["bars"] == [
+        {"date": b["date"], "close": b["close"]} for b in ss["payload"]["bars"]
+    ]
+    assert view["data"]["quality_metadata"]["$.metadata.warnings"] == ["source coverage is limited"]
+    assert view["data"]["receipt"] == production["data"]["receipt"]
+    assert "metadata" in view["data"]["projection"]["omitted_bar_fields"]
+    assert len(production["content"]) > 20000
+
+
+def test_reuse_snapshot_hashes_and_consumed_acceptance_guard(tmp_path):
+    from finance_quick import reuse_snapshots
+    from finance_quick_env import digest, save
+
+    source = tmp_path / "source"
+    data = source / "data"
+    data.mkdir(parents=True)
+    ss = snapshots()
+    save(data / "snapshots.json", ss)
+    for symbol, snap in ss.items():
+        save(data / f"raw-{symbol}.json", snap["payload"])
+    save(
+        source / "plan.json",
+        {"data_files": {str(p.relative_to(source)): digest(p) for p in data.iterdir()}},
+    )
+    destination = tmp_path / "new"
+    destination.mkdir()
+    loaded, provenance = reuse_snapshots(source, destination)
+    assert loaded == ss and provenance["network_collection_performed"] is False
+    assert len(list(destination.glob("raw-*.json"))) == 6
+    save(source / "freeze.json", {})
+    with pytest.raises(ValueError, match="acceptance already exposed"):
+        reuse_snapshots(source, destination)

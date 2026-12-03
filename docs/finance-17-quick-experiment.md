@@ -34,6 +34,8 @@
 
 8题快版用前两个留出证券，每种指标各两题，其中4题恢复；证券不与训练重合，但指标、表达和页面模板高度共享，只有同域小规模诊断意义。结果可能不升反降。零更新必须记录，不能称为RL已经改善。
 
+工具观察采用显式 `close_only_v1` 投影，保留全部6条日期／收盘价、单位、来源收据、数据质量及嵌套警告；明确列出省略的OHLC、供应商调试等字段。完整生产响应另存工具轨迹，原始快照不变。SFT与在线推理使用同一投影，不能训练时压缩、推理时又传全量元数据。长度检查仍保留，不静默截断。
+
 ## 一次运行
 
 先保证QuantPilot市场服务可用。若它尚未运行，在单独终端执行：
@@ -80,6 +82,19 @@ env -u VIRTUAL_ENV uv run python -u scripts/finance_quick.py suite \
 会额外训练和评测 `clip_higher / dynamic / token_loss / overlong`，每条件仍只用8条原始轨迹。如此短的预算只适合发现实现问题和初步趋势，不证明长期稳定性或机制普遍有效。三个错误惩罚系数的正式实验不包含在这个命令中。
 
 需要更多预算时，另建目录使用 `--updates 32 --groups 8 --limit 12`；不要根据已经看过的8题反复调参后，再把同一套题包装为全新验收。
+
+## 已采集数据后的长度修复
+
+旧版在profile遇到 `4143 tokens exceeds 4096` 时还未启动模型训练。保留旧目录，用新版本复用原始快照重新导出参考动作，无需重新取数或下载权重：
+
+```bash
+env -u VIRTUAL_ENV uv run python -u scripts/finance_quick.py suite \
+  --run outputs/finance-17-quick-03 \
+  --reuse-data outputs/finance-17-quick-02 \
+  --updates 16 --groups 2 --limit 8
+```
+
+`--reuse-data` 接受原运行目录，校验原plan中快照／原始响应SHA并记录继承来源；不要求实时市场服务在线。若原运行已冻结或使用最终验收，则拒绝把同一套题重新包装为新留出。需要逐步运行时，也可先用 `prepare --reuse-data ...`，后续按下节执行。
 
 ## 分阶段命令
 

@@ -5,6 +5,7 @@ import copy
 import csv
 import json
 import random
+import shutil
 import statistics
 import subprocess
 import sys
@@ -243,13 +244,42 @@ def export_reference(qp, data, snapshots):
         )
 
 
+def reuse_snapshots(source_run, data):
+    source_run = Path(source_run).resolve()
+    if (source_run / "freeze.json").exists() or list(source_run.glob("eval-acceptance-*")):
+        raise ValueError(
+            "Prior acceptance already exposed; do not relabel the same tasks as fresh holdout"
+        )
+    original = json.loads((source_run / "plan.json").read_text())
+    files = ["data/snapshots.json"] + [
+        f"data/raw-{s}.json" for s in json.loads((source_run / "data/snapshots.json").read_text())
+    ]
+    for name in files:
+        if digest(source_run / name) != original["data_files"][name]:
+            raise ValueError("Original captured snapshot changed")
+    for name in files[1:]:
+        shutil.copyfile(source_run / name, data / Path(name).name)
+    return json.loads((source_run / "data/snapshots.json").read_text()), {
+        "source_run": str(source_run),
+        "source_plan_sha256": digest(source_run / "plan.json"),
+        "source_snapshot_sha256": digest(source_run / "data/snapshots.json"),
+        "network_collection_performed": False,
+    }
+
+
 def prepare(args):
     run, qp = args.run.resolve(), args.quantpilot.resolve()
-    check_market_service()
+    reuse = getattr(args, "reuse_data", None)
+    if not reuse:
+        check_market_service()
     run.mkdir(parents=True, exist_ok=False)
     data = run / "data"
     data.mkdir()
-    snapshots = collect(qp, data, args.end)
+    reused = None
+    if reuse:
+        snapshots, reused = reuse_snapshots(reuse, data)
+    else:
+        snapshots = collect(qp, data, args.end)
     save(data / "snapshots.json", snapshots)
     tasks = make_tasks(snapshots)
     for split, rr in tasks.items():
@@ -316,10 +346,29 @@ def prepare(args):
         "source_hashes": source,
         "data_files": files,
         "config_files": {p.name: digest(p) for p in sorted(run.glob("*.yaml"))},
+        "reused_snapshot_provenance": reused,
         "note": "Quick pilot only. Same metric/templates across disjoint symbol sets; dev shares validation symbol. No hidden LLM.",
     }
     save(run / "plan.json", plan)
-    print(json.dumps(plan, ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {
+                k: plan[k]
+                for k in [
+                    "status",
+                    "model",
+                    "task_counts",
+                    "sft_rows",
+                    "sft_updates",
+                    "raw_rl_groups_per_condition",
+                    "reused_snapshot_provenance",
+                ]
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+    print(f"Full hashes and provenance saved to {run / 'plan.json'}", flush=True)
 
 
 def plan_for(run):
@@ -592,7 +641,8 @@ def ensure_model_identity(run):
 def suite(args):
     if args.run.exists():
         raise ValueError("Use a fresh --run directory; completed stages are never overwritten")
-    check_market_service()
+    if not args.reuse_data:
+        check_market_service()
     start = time.monotonic()
 
     def command(*extra):
@@ -610,6 +660,7 @@ def suite(args):
         str(args.updates),
         "--groups",
         str(args.groups),
+        *(["--reuse-data", str(args.reuse_data.resolve())] if args.reuse_data else []),
     )
     command("profile")
     command("evaluate", "--name", "base", "--split", "dev", "--limit", "4")
@@ -662,6 +713,11 @@ def main():
         ],
     )
     p.add_argument("--run", type=Path, required=True)
+    p.add_argument(
+        "--reuse-data",
+        type=Path,
+        help="Reuse unconsumed captured snapshots from a previous run; re-export projected observations without network",
+    )
     p.add_argument("--quantpilot", type=Path, default=ROOT.parent / "QuantPilot")
     p.add_argument(
         "--end",
