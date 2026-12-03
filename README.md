@@ -4,6 +4,8 @@
 
 **[完整规划：数据采集、训练设计、奖励、实验与评测](docs/quantpilot-1p7b-end-to-end-plan.md)**
 
+规划v1.1进一步定义了多轮实际上下文的Tensor与损失协议、三组奖励系数、固定原始组数的动态采样、Base对照和训练退出门槛。[机器可读协议草案](experiments/finance-agent-17-v1/protocol-draft.yaml)尚未冻结，不是可直接运行的训练配置或已通过检查的结果。
+
 ## 业务闭环
 
 ```text

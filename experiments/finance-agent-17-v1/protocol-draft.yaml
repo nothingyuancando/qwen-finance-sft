@@ -1,0 +1,166 @@
+protocol_version: finance-agent-17-v1.1
+status: proposed_not_frozen
+purpose: Planning contract only; not an executable trainer config or test result.
+model:
+  repository: mlx-community/Qwen3-1.7B-4bit
+  revision: 3b1b1768f8f8cf8351c712464f906e86c2b8269e
+  base_adapter: null
+  all_policy_calls_use_same_selected_checkpoint: true
+  hidden_model_fallback: false
+policy:
+  reference: fixed_selected_sft
+  old: immutable_per_sampling_optimization_batch
+  current: trainable_lora_only
+  async_or_stale_samples: false
+  thinking: false
+  rl_dropout: false
+  sampling_temperature: 1.0
+  top_p_or_top_k_truncation: false
+  policy_epochs: 2
+  kl_beta: 0.02
+  advantage_std: population
+  advantage_epsilon: 0.00000001
+  zero_variance_threshold: 0.00000001
+  current_old_full_logp_max_abs: 0.001
+  cached_full_logp_mean_abs_max: 0.05
+  cached_full_logp_max_abs_max: 1.0
+  prompt_authority: recorded_actual_prompt_token_ids
+  context_engine_hash_required: true
+  completion_and_logprob_lengths_equal: true
+  generated_eos_supervised: true
+  invalid_policy_actions_supervised: true
+  tool_observation_direct_loss: false
+  recompute_advantage_after_truncated_filter: false
+  normalization:
+    grpo: mean_over_eligible_trajectories_of_total_masked_loss_over_total_trajectory_tokens
+    dapo: sum_all_eligible_masked_losses_over_total_eligible_tokens
+reward_coefficient_experiment:
+  safety_reward: -1.0
+  incomplete_reward: 0.0
+  success_reward: "1 - alpha * min(model_error_count, 3)"
+  alphas:
+    outcome_only: 0.0
+    light: 0.02
+    original: 0.10
+  partial_progress_shaping: false
+  overlong_shaping: false
+  note: Positive alpha can cancel under group normalization in all-success groups.
+budget:
+  mode: fixed_raw_groups
+  raw_groups: 8
+  group_size: 4
+  max_policy_rollouts: 32
+  groups_per_optimization_batch: 2
+  nominal_max_updates: 8
+  dynamic_extra_raw_groups: 0
+  dynamic_selection: actual_reward_std_nonzero
+  tail_policy: flush_once_with_actual_size_no_duplication
+  infrastructure_consumption_counts_in_ledger: true
+  fixed_effective_group_experiment: deferred
+  actual_tokens_or_flops_equal: false
+error_attribution:
+  classes:
+    - format
+    - semantic
+    - repeated
+    - reasonable_exploration
+    - transient_result
+    - hard_violation
+    - injected
+    - infrastructure
+    - uncertain
+  repeated_is_extra_penalty: false
+  reasonable_empty_query_is_automatic_error: false
+  injected_errors_count_in_policy_E: false
+  one_candidate_validation_counts_once: true
+  log_repeated_events_independently: true
+baseline:
+  evaluate_base_on_dev_before_sft: true
+  base_uses_same_tools_context_and_budgets: true
+  acceptance_base_after_candidate_freeze: true
+gates:
+  environment:
+    min_reference_tasks: 30
+    reference_pass_rate: 1.0
+    min_negative_cases: 12
+    negative_cases_rejected_rate: 1.0
+  data:
+    retained_labels_traceable_verified_rate: 1.0
+    exact_group_leakage: 0
+    near_duplicate_audit_required: true
+    all_token_mask_checks_required: true
+  base:
+    dev_tasks: 40
+    fixed_action_probes: 40
+    completed_runs_required: true
+  sft_format:
+    probes: 40
+    min_schema_valid: 38
+    truncation_counts_as_failure: true
+  end_to_end:
+    dev_tasks: 40
+    min_completed: 8
+    min_task_families_with_success: 3
+    hard_violation_tasks_max: 0
+  rl_readiness:
+    task_partition: train
+    probe_tasks: 12
+    min_probe_families: 3
+    group_size: 4
+    min_mixed_completion_groups: 3
+    min_mixed_completion_families: 2
+    reward_std_min: 0.00000001
+    diagnostics_cost_separate: true
+  trainer:
+    all_mask_probability_gradient_version_tests: required
+    min_real_saved_turns_replayed: 5
+    min_stages_replayed: 2
+    probability_gates_required: true
+    only_lora_updates: true
+  rl_pilot:
+    min_distinct_task_groups_contributing_to_nonzero_update: 2
+    checkpoint_change_verified: true
+    initial_sft_and_base_unchanged: true
+    finite_loss_and_gradients: true
+  rl_stability:
+    sampled_k3_kl_mean_pause_above: 0.10
+    consecutive_checkpoints: 2
+    nonfinite_or_reference_drift: stop
+    real_distribution_kl_guarantee: false
+  rl_candidate:
+    dev_tasks: 40
+    allowed_success_count_drop_vs_sft: 0
+    allowed_success_count_drop_vs_outcome_only_for_alpha_selection: 0
+    hard_violation_tasks_max: 0
+    selection_order:
+      - gate_satisfaction
+      - completed_count_descending
+      - common_success_model_errors_ascending
+      - common_success_calls_ascending
+      - alpha_ascending
+  deployment:
+    selected_1p7b_provider_identity_rate: 1.0
+    frozen_real_engine_replay_tasks: 12
+    normal_tasks: 8
+    recovery_tasks: 2
+    insufficient_data_tasks: 2
+    required_pass_rate: 1.0
+    live_service_check_separate: true
+checkpoint_schedule:
+  sft: [short_32_updates, formal_approx_one_epoch]
+  rl: [pilot_budget_end, actual_update_8, actual_update_16, actual_update_32, budget_end]
+  missing_update_checkpoint_is_not_fabricated: true
+freeze:
+  timing: after_environment_feasibility_before_effectiveness_sft_or_rl
+  required_identity:
+    - model_revision_and_weights
+    - data_splits_and_task_groups
+    - tools_and_context_engine
+    - reward_and_validator
+    - budgets_and_tail_rules
+    - error_attribution
+    - gates_and_checkpoint_schedule
+    - seed_and_selection_order
+  changed_protocol_requires_new_version: true
+  acceptance_for_tuning: false
+  implemented_or_passed_claim: false
